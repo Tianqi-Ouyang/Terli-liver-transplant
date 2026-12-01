@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Tianqi Ouyang">
-<meta name="dcterms.date" content="2026-11-16">
+<meta name="dcterms.date" content="2026-12-01">
 
 <title>Liver Transplant — Project Summary – Terlipressin — Liver Transplant</title>
 <style>
@@ -163,7 +163,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 16, 2026</p>
+      <p class="date">December 1, 2026</p>
     </div>
   </div>
   
@@ -183,7 +183,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="cohort">Cohort</h2>
 <ul>
 <li><strong>Master cohort</strong> — the locked <code>final_master_01282026.xlsx</code> (n = 243), loaded through the shared pipeline with every standard derived variable.</li>
-<li><strong>EFU cohort — n = 220.</strong> Master patients with an EFU record in the 13 site CSVs under <code>Extended Data Collection/Finalized Files/09SEP2026/</code> and a recorded <code>efu_listingstatus</code>. The files hold 222 rows; 221 join to the master (one CCF row is not a master patient) and 220 of those have a listing status. The 22 CSF patients have no EFU file.</li>
+<li><strong>EFU cohort — n = 242.</strong> Master patients with an EFU record and a recorded <code>efu_listingstatus</code>. Fourteen site files contribute 244 rows (13 under <code>Extended Data Collection/Finalized Files/09SEP2026/</code>, plus the late CSF submission in <code>data/CSF_11292026.csv</code>); 243 join to the master — <strong>every master patient now has EFU data</strong> — and 242 of those have a listing status. The one non-matching row is a CCF study ID that is not in the locked master.</li>
 </ul>
 </section>
 <section id="outputs" class="level2">
@@ -214,7 +214,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Demographics</td>
 <td style="text-align: left;">EFU patients with <code>efu_listingstatus</code></td>
-<td style="text-align: right;">220</td>
+<td style="text-align: right;">242</td>
 <td style="text-align: left;"><code>efu_listingstatus</code></td>
 <td style="text-align: right;">47</td>
 <td style="text-align: left;"><code>tables/table1_demographics_efu_listingstatus.csv</code></td>
@@ -223,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">EFU summary</td>
 <td style="text-align: left;">same</td>
-<td style="text-align: right;">220</td>
+<td style="text-align: right;">242</td>
 <td style="text-align: left;"><code>efu_listingstatus</code></td>
 <td style="text-align: right;">39</td>
 <td style="text-align: left;"><code>tables/table2_efu_efu_listingstatus.csv</code></td>
@@ -232,7 +232,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">HRS reversal</td>
 <td style="text-align: left;">listed (<code>efu_listingstatus == 1</code>)</td>
-<td style="text-align: right;">84</td>
+<td style="text-align: right;">95</td>
 <td style="text-align: left;">none (unstratified)</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: left;"><code>tables/table3_hrs_reversal_listed.csv</code></td>
@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4a</td>
 <td style="text-align: left;">Factors associated with overall response</td>
 <td style="text-align: left;">listed (<code>efu_listingstatus == 1</code>)</td>
-<td style="text-align: right;">84</td>
+<td style="text-align: right;">95</td>
 <td style="text-align: left;"><code>hrs_responders_cat_2</code></td>
 <td style="text-align: right;">58</td>
 <td style="text-align: left;"><code>tables/table4a_response_listed.csv</code></td>
@@ -250,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4b</td>
 <td style="text-align: left;">Factors associated with overall response</td>
 <td style="text-align: left;">transplanted (<code>efu_lt == 1</code>)</td>
-<td style="text-align: right;">63</td>
+<td style="text-align: right;">73</td>
 <td style="text-align: left;"><code>hrs_responders_cat_2</code></td>
 <td style="text-align: right;">57</td>
 <td style="text-align: left;"><code>tables/table4b_response_transplanted.csv</code></td>
@@ -259,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">S1</td>
 <td style="text-align: left;">EFU summary (superseded by Table 2)</td>
 <td style="text-align: left;">all EFU patients</td>
-<td style="text-align: right;">221</td>
+<td style="text-align: right;">243</td>
 <td style="text-align: left;"><code>listed_transplant</code></td>
 <td style="text-align: right;">39</td>
 <td style="text-align: left;"><code>tables/tableS1_efu_listed_transplant.csv</code></td>
@@ -327,8 +327,8 @@ ul.task-list li input[type="checkbox"] {
 <div>
 <pre class="mermaid mermaid-js">flowchart TD
     A[final_master_01282026.xlsx&lt;br/&gt;n = 243] --&gt; B[Source shared_pipeline.qmd]
-    C[13 site EFU CSVs&lt;br/&gt;09SEP2026, 222 rows] --&gt; D[Normalize study IDs]
-    B --&gt; E[inner_join on id_key&lt;br/&gt;221 matched -&gt; 220 with efu_listingstatus]
+    C[14 site EFU CSVs&lt;br/&gt;09SEP2026 + CSF 29NOV2026&lt;br/&gt;244 rows] --&gt; D[Normalize study IDs]
+    B --&gt; E[inner_join on id_key&lt;br/&gt;243 matched -&gt; 242 with efu_listingstatus]
     D --&gt; E
     E --&gt; F[map_day0_avg, numeric coercions]
     F --&gt; G[Table 1 — demographics&lt;br/&gt;by efu_listingstatus]
