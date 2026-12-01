@@ -104,8 +104,14 @@ efu_numeric <- c(
   "efu_1yrlt_scr"
 )
 
-efu_raw <- list.files(efu_dir, pattern = "_09092026\\.csv$", full.names = TRUE) %>%
-  set_names(~ str_remove(basename(.x), "_09092026\\.csv$")) %>%
+# 13 sites in the Dropbox folder + the late CSF submission in data/
+efu_files <- c(
+  list.files(efu_dir, pattern = "_09092026\\.csv$", full.names = TRUE),
+  file.path(out_dir, "CSF_11292026.csv")
+)
+
+efu_raw <- efu_files %>%
+  set_names(~ str_remove(basename(.x), "_[0-9]{8}\\.csv$")) %>%
   map_dfr(~ read_csv(.x, col_types = cols(.default = col_character()),
                      show_col_types = FALSE), .id = "efu_center") %>%
   mutate(

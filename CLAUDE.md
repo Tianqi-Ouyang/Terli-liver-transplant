@@ -12,6 +12,7 @@ HARMONY Terlipressin **Liver Transplant** sub-project — 1-year extended follow
 |:--|:--|:--|
 | Master dataset | `/Users/to909/Desktop/Terlipressin projects/Terlipressin/data/final_master_01282026.xlsx` (via shared pipeline) | n = 243, locked |
 | EFU site files | `/Users/to909/Partners HealthCare Dropbox/Tianqi Ouyang/Extended Data Collection/Finalized Files/09SEP2026/*_09092026.csv` | 13 sites, 222 rows, 42 columns; no dates (only `efu_days*` counts from index admission) |
+| EFU site file — CSF | `data/CSF_11292026.csv` (project folder, gitignored) | Submitted 2026-11-29, same 42-column schema, 22 rows. Kept in `data/` at the user's request; both import paths read it alongside the Dropbox folder |
 | EFU data dictionary | `EFU_DataDictionary.csv` (repo root) | REDCap export; rendered on the *EFU Variables* page |
 
 **Never commit patient-level data.** The EFU CSVs and the master xlsx are loaded by absolute path at render time; `.gitignore` blocks `data/` and `*.xlsx`. The GitHub repo is public.
@@ -19,7 +20,7 @@ HARMONY Terlipressin **Liver Transplant** sub-project — 1-year extended follow
 ## Cohort & Join
 
 - EFU rows are joined to `master` on a **normalized study ID** (`id_key`: upper-case prefix + integer; `YAL` → `YALE`) because the EFU export formats Yale IDs as `YAL-00N` while the master uses `Yale-N`.
-- **Analytic cohort = 220.** 222 EFU rows → 221 match a master patient (one CCF row does not) → 220 have a recorded `efu_listingstatus`, which Tables 1–4 require. The 22 CSF master patients have no EFU file (`MCX` = Mayo + MCM). Only Supplementary Table S1 uses all 221.
+- **Analytic cohort = 242.** 244 EFU rows across 14 files → 243 match a master patient (one CCF row does not) → 242 have a recorded `efu_listingstatus`, which Tables 1–4 require. Since CSF arrived, **all 243 master patients have EFU data**. Listed cohort = 95, transplanted = 73. Only Supplementary Table S1 uses all 243. (`MCX` = Mayo + MCM.)
 - `listed_transplant` (index hospitalization, shared pipeline) and `efu_listingstatus` (any time ≤ 1 yr, EFU) are different stratifiers — see the cross-tab in `docs/analysis.qmd`.
 
 ## Analysis Scope (`docs/analysis.qmd`)
@@ -29,8 +30,8 @@ HARMONY Terlipressin **Liver Transplant** sub-project — 1-year extended follow
 | 1 | Demographics | EFU patients | `efu_listingstatus` | 47 rows incl. comorbidity history, `map_day0_avg`, `total_albumin`, `HRS_criteria_3`, `rrt_any`, `time_to_rrt` |
 | 2 | EFU summary | EFU patients | `efu_listingstatus` | all 38 EFU fields |
 | 3 | HRS reversal | `efu_listingstatus == 1` | none (unstratified) | route, `albumin_terli`, `total_albumin`, HRS response/reversal |
-| 4a | Response factors | `efu_listingstatus == 1` (n = 84) | `hrs_responders_cat_2` | 58 rows: severity, RRT, EFU outcomes, ICU/discharge, AEs |
-| 4b | Response factors | `efu_lt == 1` (n = 63) | `hrs_responders_cat_2` | same minus the constant `efu_lt` |
+| 4a | Response factors | `efu_listingstatus == 1` (n = 95) | `hrs_responders_cat_2` | 58 rows: severity, RRT, EFU outcomes, ICU/discharge, AEs |
+| 4b | Response factors | `efu_lt == 1` (n = 73) | `hrs_responders_cat_2` | same minus the constant `efu_lt` |
 | S1 | EFU summary | EFU patients | `listed_transplant` | superseded by Table 2; kept from the earlier request |
 
 Table 3 uses a local `create_table_one_overall()` (tableone with no `strata`) since the shared helper requires a stratifier.

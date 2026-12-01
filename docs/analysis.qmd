@@ -14,12 +14,13 @@ format:
 # Scope
 
 Extended follow-up (EFU) of the HARMONY terlipressin cohort. The analytic
-cohort is **n = 220**: patients in the locked master dataset
-(`final_master_01282026.xlsx`, n = 243) who have an EFU record in the 13
-site-submitted files under
-`Extended Data Collection/Finalized Files/09SEP2026/` and a recorded
-`efu_listingstatus`. The site files hold 222 rows; 221 match a master patient
-and 220 of those have a listing status (see *Join QC*).
+cohort is **n = 242**: patients in the locked master dataset
+(`final_master_01282026.xlsx`, n = 243) who have an EFU record and a recorded
+`efu_listingstatus`. Fourteen site files contribute 244 rows — 13 under
+`Extended Data Collection/Finalized Files/09SEP2026/` plus the late CSF
+submission in `data/CSF_11292026.csv`. 243 rows match a master patient (so
+**every** master patient now has EFU data) and 242 of those have a listing
+status (see *Join QC*).
 
 | Table | Cohort | Column (stratifier) | Rows |
 |:--|:--|:--|:--|
@@ -35,11 +36,11 @@ and 220 of those have a listing status (see *Join QC*).
 | Topic | Handling in this analysis |
 |:--|:--|
 | Study IDs | EFU files format Yale IDs as `YAL-00N`; the master uses `Yale-N`. Both sides are joined on a normalized key (upper-case prefix + integer). |
-| Cohort size | **220**. The 13 site files hold 222 rows; one CCF row has an ID that is not in the locked master (→ 221) and one of those has no `efu_listingstatus` (→ 220). The 22 CSF master patients have no EFU file at all. Every n is computed, never hard-coded. |
+| Cohort size | **242**. The 14 site files hold 244 rows; one CCF row has an ID that is not in the locked master (→ 243) and one of those has no `efu_listingstatus` (→ 242). CSF submitted separately on 2026-11-29, closing the last gap — all 243 master patients now have EFU data. Every n is computed, never hard-coded. |
 | Day-0 MAP | `map_day0_avg` = mean of `map_terli_day0_time0..3` after recoding `0` (not measured) to `NA`. |
 | Albumin during therapy | `albumintotal_terli_dayN` = grams given on day N; the requested `albumintotal_terli_dayX` row is the shared `total_albumin` (sum over days 0–13; nothing is recorded after `Discont_Day`). `alb_terli_dayN` is *serum* albumin and is not used. |
 | Below-detection labs | One `efu_lttbili` value is a `<x.x` string; `readr::parse_number()` keeps the limit value. |
-| Missing stratifier | The patient with no `efu_listingstatus` is excluded from Tables 1–4 (n = 220, and 84 / 63 in the listed and transplanted cohorts). Only Supplementary Table S1, which strata on `listed_transplant`, uses all 221. |
+| Missing stratifier | The patient with no `efu_listingstatus` is excluded from Tables 1–4 (n = 242, and 95 / 73 in the listed and transplanted cohorts). Only Supplementary Table S1, which strata on `listed_transplant`, uses all 243. |
 
 ```{r setup}
 #| include: false
@@ -110,8 +111,15 @@ efu_numeric <- c(
   "efu_1yrlt_scr"
 )
 
-efu_raw <- list.files(efu_dir, pattern = "_09092026\\.csv$", full.names = TRUE) %>%
-  set_names(~ str_remove(basename(.x), "_09092026\\.csv$")) %>%
+# CSF submitted late and lives in this project's gitignored data/ folder; the
+# other 13 sites are in the Dropbox folder. Same 42-column schema.
+efu_files <- c(
+  list.files(efu_dir, pattern = "_09092026\\.csv$", full.names = TRUE),
+  "../data/CSF_11292026.csv"
+)
+
+efu_raw <- efu_files %>%
+  set_names(~ str_remove(basename(.x), "_[0-9]{8}\\.csv$")) %>%
   map_dfr(
     ~ read_csv(.x, col_types = cols(.default = col_character()), show_col_types = FALSE),
     .id = "efu_center"
