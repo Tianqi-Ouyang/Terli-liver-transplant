@@ -17,7 +17,8 @@ What changed, when, and which request asked for it. Newest first.
 | Time-to-event analyses | 4 | 0 | all 4 |
 
 The site currently reflects the **16 Nov 2026** request plus the 29 Nov CSF
-data drop. The 6 Dec revisions are **not yet applied**.
+data drop. The 6 Dec revisions are **not yet applied**. Three decisions were
+settled on 7 Dec and three remain open — see below.
 
 ## Data updates
 
@@ -93,19 +94,61 @@ baseline-creatinine threshold analyses. Superseded by the 2026 requests;
 kept in `Requests/` for provenance. The legacy scripts that implemented it
 are in `Code/*.Rmd`.
 
-## Decisions still open
+## Decisions — settled 7 Dec 2026
 
-These affect how the pending variables are built; the analysis cannot be
-finished until they are settled.
+| # | Question | Decision |
+|:--|:--|:--|
+| 1 | Missing-date policy for `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr` | **0 when the event did not happen**, so the denominator is the whole cohort. Counts acknowledged: 73 have `efu_dayslt`, 36 `efu_dayswlremoval`, 42 `efu_daysrrtstart` |
+| 2 | `RRT_timepoint` scope | **Only patients who received both a transplant and RRT**; `NA` for everyone else — see the count check below |
+| 3 | `rrt_prelt` definition | `transplant_lt == 1 AND (efu_dayslt > days_to_rrt OR any terli_rrtmod_dayN ∈ {1,2})` |
+| — | `discont_meld_3` components | Median-imputed (settled 1 Dec) |
+| — | "Univariate Analysis" heading | A label only — Tables 4a/4b stay descriptive (settled 1 Dec) |
+| — | Table 6 format | UNOS region as rows, no significance tests; median [IQR] and n (%) (settled 1 Dec) |
+
+### Count check for `RRT_timepoint`
+
+The request expects roughly 22 patients with a transplant and RRT. What the
+data gives, depending on which RRT definition is used:
+
+| RRT definition | With `efu_lt == 1` |
+|:--|--:|
+| `rrt_any` as currently built (the six 90 d / 180 d / 1 yr follow-up flags) | **13** |
+| `efu_rrt` — RRT started after index discharge | 23 |
+| has an `efu_daysrrtstart` date | **23** |
+| `rrt_2` — any RRT including in-hospital | 26 |
+
+`RRT_timepoint` compares `efu_dayslt` with `efu_daysrrtstart`, so it is
+computable for the **23** patients who have both dates — matching the
+expected ~22. The currently built `rrt_any` is narrower than "RRT at any
+time": it reads only the follow-up snapshot flags and misses patients whose
+RRT is recorded solely as a start date. See the open question below.
+
+## Data QC
+
+| Date | Finding | Action |
+|:--|:--|:--|
+| 2026-12-07 | **2 patients have `efu_lt == 1` but `efu_listingstatus == 0`** — transplanted without a recorded listing. One at CSF, one at MGH. Study IDs are in `data/QC_lt_without_listing.csv` (gitignored) | Flagged as a likely data-entry error; pending manual chart review. Correcting both to `efu_listingstatus = 1` would grow the listed cohort from 95 to 97 and the Table 3 / 4a denominators with it |
+
+## Decisions still open
 
 | # | Question | Why it matters |
 |:--|:--|:--|
-| 1 | `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`: is the flag **0** or **NA** when the underlying date is missing? | 170 patients have no transplant date and 207 no waitlist-removal date — this sets the denominator |
-| 2 | `RRT_timepoint`: NA, or a third category, when a patient lacks a transplant or RRT date? | Needs both dates; few patients have both |
-| 3 | `rrt_prelt`: the definition's parentheses do not close — use `days_to_rrt` or `efu_daysrrtstart`? | Changes which patients count as pre-transplant RRT |
-| 4 | Competing-risk models: `day0_meld_3` only, or duplicates with `admit_meld_3` / imputed components? | `day0_meld_3` is missing for 57 patients, shrinking the adjusted models |
-| 5 | `scr_terli_dayN` in Table 4a: which day is **N** — `Discont_Day` (as for `discont_meld_3`) or day 0 (as written for 4b)? | Changes the banded creatinine row |
+| 1 | Should `rrt_any` be widened to "RRT at any time" (e.g. `efu_rrt == 1` or any `efu_daysrrtstart`), or stay as the six follow-up flags? | It is a Table 1 and Table 4 row. As built it captures 21 patients; the broader reading captures 42–75. This also decides whether `RRT_timepoint`'s denominator is 13 or 23 |
+| 2 | Table 4a lists `scr_terli_dayN` — which day is **N**: `Discont_Day` (as for `discont_meld_3`) or day 0 (as Table 4b spells out)? | Changes the banded creatinine row |
+| 3 | Competing-risk models: `day0_meld_3` only, or duplicates with `admit_meld_3` / imputed components? | `day0_meld_3` is missing for 57 patients, shrinking the adjusted models |
 
-Settled on 1 Dec 2026: `discont_meld_3` components are **median-imputed**;
-Table 4's "Univariate Analysis" heading is a label only (tables stay
-descriptive); Table 6 shows UNOS region as rows with no significance tests.
+## Outstanding work
+
+Confirmed against the yellow highlighting in `LT Request 06DEC2026.docx` —
+the highlighted items match this list exactly:
+
+| Deliverable | Detail |
+|:--|:--|
+| 10 variables | `RRT_timepoint`, `discont_meld_3`, `MELD3_dif_ontreatment`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`, `UNOS` |
+| Table 1 | +16 rows: `HRS_reversal_new`, `discont_meld_3`, `MELD3_dif_ontreatment`, `day0_meld_3`, `any_ae`, 9 AE flags, `noso_infection` |
+| Table 2 | +4 rows: `MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `any_ae` |
+| Table 3 | +1 row: `UNOS` |
+| Table 4a / 4b | +7 rows and the banded `scr_terli_*` row |
+| Table 5 | Cohort `any_ae == 1`, column `terli_ae_respfail`, 14 rows |
+| Table 6 | UNOS region characteristics |
+| Analyses | RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), adjusted for age / MELD 3.0 |
