@@ -64,6 +64,7 @@ flowchart TD
 |:-----|:-----------|
 | `docs/analysis.qmd` | Canonical analysis — sources the shared pipeline, imports EFU data, renders Tables 1–3 with `tableone::CreateTableOne()` (the page shows the same output as the CSVs) |
 | `docs/efu_variables.qmd` | EFU REDCap data dictionary, rendered |
+| `docs/updates.qmd` | Update tracker — data drops, request history, implementation status, open decisions |
 | `docs/tables/` | CSV versions of the tables |
 | `EFU_DataDictionary.csv` | REDCap data dictionary export for the EFU form |
 | `Code/liver request 11122025.Rmd` | Legacy analyst script (Nov 2025; published to [RPubs](https://rpubs.com/Touyang/1367784)) — superseded |

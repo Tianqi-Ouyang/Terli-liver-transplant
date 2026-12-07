@@ -1,0 +1,111 @@
+---
+title: "Update Tracker"
+author: "Tianqi Ouyang"
+date: last-modified
+page-layout: full
+---
+
+What changed, when, and which request asked for it. Newest first.
+
+## Current status at a glance
+
+| | Requested | Built | Pending |
+|:--|--:|--:|--:|
+| Derived variables | 15 | **5** | 10 |
+| Tables | 6 (+S1) | **5 (+S1)** | Table 5, Table 6 |
+| Table rows | — | Tables 1–4 at the 16 Nov row lists | 26 added rows across Tables 1–4 |
+| Time-to-event analyses | 4 | 0 | all 4 |
+
+The site currently reflects the **16 Nov 2026** request plus the 29 Nov CSF
+data drop. The 6 Dec revisions are **not yet applied**.
+
+## Data updates
+
+| Date | Change | Effect |
+|:--|:--|:--|
+| 2026-11-29 | **CSF site file** (`CSF_11292026.csv`, 22 rows) added to the EFU import, kept in the project's `data/` folder | Analytic cohort **220 → 242**; listed 84 → 95; transplanted 63 → 73. All 22 rows match a master patient and carry a listing status, so **all 243 master patients now have EFU data**. 14 files, 244 rows, 243 matched |
+| 2026-09-09 | Original 13 site EFU files (`Finalized Files/09SEP2026/`) | 222 rows → 221 matched → 220 with a listing status |
+
+One EFU row still does not match: a CCF study ID that is not in the locked master.
+
+## Request history
+
+### 6 Dec 2026 — `LT Request 06DEC2026.docx` {#dec6}
+
+A light revision of the 16 Nov document. Four line-level changes, two of
+which resolve questions raised during the 16 Nov build:
+
+| # | Change | Effect |
+|:--|:--|:--|
+| 1 | **Table 4a**: `baseline_scr_new_2` (banded <3 / ≥3–<5 / ≥5) replaced by **`scr_terli_dayN`** with the same bands | Resolves the empty-top-band problem — `baseline_scr_new_2` is a pre-admission baseline (median 1.11, max 3.66), so the ≥5 band held 0 patients. A terlipressin-period creatinine fits the thresholds |
+| 2 | **Table 4b**: **`scr_terli_day0`** (banded) added *alongside* `baseline_scr_new_2` | 4b now carries both creatinine rows |
+| 3 | **Table 1 & 4**: the written-out "Average these values (`map_terli_day0_time0…time3`)" replaced by the variable name **`map_day0_avg`** | Adopts the variable already built on 2026-09-14; no computational change |
+| 4 | **Table 1**: `albumintotal_terli_dayX` → `albumintotal_terli_dayN`; cohort line now reads `n=?` | Naming only. The row is the summed `total_albumin` |
+
+Everything else — the 10 new variables, UNOS regions, Tables 5 and 6, and the
+four time-to-event analyses — is unchanged from 16 Nov and still pending.
+
+### 16 Nov 2026 — `LT Request 16NOV2026.docx` {#nov16}
+
+The large expansion. Still being implemented.
+
+| Area | Requested | Status |
+|:--|:--|:--|
+| Variables | `albumin_terli`, `rrt_any`, `time_to_rrt`, `efu_removed`, `icu_los` | **Built** 2026-11-16 |
+| Variables | `RRT_timepoint`, `discont_meld_3`, `MELD3_dif_ontreatment`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`, `UNOS` | Pending |
+| Table 1 | +16 rows (`HRS_reversal_new`, `discont_meld_3`, `MELD3_dif_ontreatment`, `any_ae`, 9 AE flags, `noso_infection`) | Pending |
+| Table 2 | +4 rows (`MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `any_ae`) | Pending |
+| Table 3 | +1 row (`UNOS`) | Pending |
+| Table 4a / 4b | +7 rows (`MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`) | Pending |
+| Table 5 | New — cohort `any_ae == 1`, column `terli_ae_respfail`, 14 rows | Pending |
+| Table 6 | New — UNOS region characteristics | Pending |
+| Analyses | RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), all adjusted for age / MELD 3.0 | Pending |
+
+### 16 Nov 2026 — revised table spec (in session) {#nov16b}
+
+| Change | Status |
+|:--|:--|
+| Table 1 gains `htn_medical_hx`, `dm_medical_hx`, `ckd_medical_hx`, `cad_medical_hx`, `HRS_criteria_3`, `rrt_any`, `time_to_rrt` (47 rows) | **Built** |
+| Table 2 re-stratified from `listed_transplant` to `efu_listingstatus`; the old version kept as Supplementary Table S1 | **Built** |
+| Table 3 added — unstratified HRS-reversal summary for the listed cohort | **Built** |
+| Table 4a / 4b switched from the `rrt_2` / `days_to_rrt` stand-ins to the specified `rrt_any` / `time_to_rrt` | **Built** |
+
+### 14 Nov 2026 — Table 4 request (in session) {#nov14}
+
+| Change | Status |
+|:--|:--|
+| Table 4a (listed) and 4b (transplanted) added — 58 rows by `hrs_responders_cat_2` | **Built** |
+| `icu_los` derived from the ICU admit / discharge day counts | **Built** |
+
+### 14 Sep 2026 — original build (in session) {#sep14}
+
+| Change | Status |
+|:--|:--|
+| Project created; EFU data imported and joined on a normalized study ID | **Built** |
+| Tables 1–3 (demographics, EFU summary by `listed_transplant` and by `efu_listingstatus`) | **Built**, later renumbered |
+| `map_day0_avg` derived (day-0 MAP with `0` treated as not measured) | **Built** |
+
+### 8 Sep 2025 — `LT_Analysis Request.docx`, `Data request for LT study_revised.docx` {#sep2025}
+
+The original analyst specification: Table 1 comparing waitlisted vs
+non-waitlisted, treatment characteristics, HRS response, and the
+baseline-creatinine threshold analyses. Superseded by the 2026 requests;
+kept in `Requests/` for provenance. The legacy scripts that implemented it
+are in `Code/*.Rmd`.
+
+## Decisions still open
+
+These affect how the pending variables are built; the analysis cannot be
+finished until they are settled.
+
+| # | Question | Why it matters |
+|:--|:--|:--|
+| 1 | `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`: is the flag **0** or **NA** when the underlying date is missing? | 170 patients have no transplant date and 207 no waitlist-removal date — this sets the denominator |
+| 2 | `RRT_timepoint`: NA, or a third category, when a patient lacks a transplant or RRT date? | Needs both dates; few patients have both |
+| 3 | `rrt_prelt`: the definition's parentheses do not close — use `days_to_rrt` or `efu_daysrrtstart`? | Changes which patients count as pre-transplant RRT |
+| 4 | Competing-risk models: `day0_meld_3` only, or duplicates with `admit_meld_3` / imputed components? | `day0_meld_3` is missing for 57 patients, shrinking the adjusted models |
+| 5 | `scr_terli_dayN` in Table 4a: which day is **N** — `Discont_Day` (as for `discont_meld_3`) or day 0 (as written for 4b)? | Changes the banded creatinine row |
+
+Settled on 1 Dec 2026: `discont_meld_3` components are **median-imputed**;
+Table 4's "Univariate Analysis" heading is a label only (tables stay
+descriptive); Table 6 shows UNOS region as rows with no significance tests.
