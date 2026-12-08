@@ -148,10 +148,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link active" href="./analysis.html" aria-current="page"> 
 <span class="menu-text">Analysis</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./updates.html"> 
-<span class="menu-text">Updates</span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -245,10 +241,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Extended follow-up (EFU) of the HARMONY terlipressin cohort. The analytic cohort is <strong>n = 242</strong>: patients in the locked master dataset (<code>final_master_01282026.xlsx</code>, n = 243) who have an EFU record and a recorded <code>efu_listingstatus</code>. Fourteen site files contribute 244 rows — 13 under <code>Extended Data Collection/Finalized Files/09SEP2026/</code> plus the late CSF submission in <code>data/CSF_11292026.csv</code>. 243 rows match a master patient (so <strong>every</strong> master patient now has EFU data) and 242 of those have a listing status (see <em>Join QC</em>).</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -256,6 +254,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th style="text-align: left;">Cohort</th>
 <th style="text-align: left;">Column (stratifier)</th>
 <th style="text-align: left;">Rows</th>
+<th style="text-align: left;">Added</th>
+<th style="text-align: left;">Last updated</th>
 </tr>
 </thead>
 <tbody>
@@ -264,52 +264,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">EFU patients</td>
 <td style="text-align: left;"><code>efu_listingstatus</code></td>
 <td style="text-align: left;">Demographics, comorbidities, prior complications, admission / day-0 labs &amp; scores, treatment, HRS response, RRT</td>
+<td style="text-align: left;">2026-09-14</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2 — EFU summary</td>
 <td style="text-align: left;">EFU patients</td>
 <td style="text-align: left;"><code>efu_listingstatus</code></td>
 <td style="text-align: left;">All EFU outcome fields</td>
+<td style="text-align: left;">2026-11-16</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3 — HRS reversal</td>
 <td style="text-align: left;">Listed (<code>efu_listingstatus == 1</code>)</td>
 <td style="text-align: left;">none (unstratified)</td>
 <td style="text-align: left;">Route, albumin use, HRS response and reversal</td>
+<td style="text-align: left;">2026-11-16</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4a — Response factors</td>
 <td style="text-align: left;">Listed (<code>efu_listingstatus == 1</code>)</td>
 <td style="text-align: left;"><code>hrs_responders_cat_2</code></td>
 <td style="text-align: left;">Baseline / day-0 severity, RRT, EFU outcomes, ICU &amp; discharge, adverse events</td>
+<td style="text-align: left;">2026-11-14</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">4b — Response factors</td>
 <td style="text-align: left;">Transplanted (<code>efu_lt == 1</code>)</td>
 <td style="text-align: left;"><code>hrs_responders_cat_2</code></td>
 <td style="text-align: left;">Same rows, minus the constant <code>efu_lt</code></td>
+<td style="text-align: left;">2026-11-14</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">5 — Severity and respiratory failure</td>
 <td style="text-align: left;">Patients with an adverse event (<code>any_ae == 1</code>)</td>
 <td style="text-align: left;"><code>terli_ae_respfail</code></td>
 <td style="text-align: left;">Admission severity, albumin, ICU, HRS criteria</td>
+<td style="text-align: left;">2026-12-08</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">6 — OPTN / UNOS regions</td>
 <td style="text-align: left;">6a EFU patients, 6b transplanted (<code>efu_lt == 1</code>)</td>
 <td style="text-align: left;">rows are regions</td>
 <td style="text-align: left;">MELD 3.0 on treatment, listing and transplant rates; days to transplant</td>
+<td style="text-align: left;">2026-12-08</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">S1 — EFU summary</td>
 <td style="text-align: left;">EFU patients</td>
 <td style="text-align: left;"><code>listed_transplant</code></td>
 <td style="text-align: left;">Superseded by Table 2; kept from the earlier request</td>
+<td style="text-align: left;">2026-09-14</td>
+<td style="text-align: left;">2026-11-16</td>
 </tr>
 </tbody>
 </table>
-<p>Four time-to-event analyses follow the tables — see <em>Additional Analyses</em>.</p>
+<p>Four time-to-event analyses follow the tables (all added 2026-12-08) — see <em>Additional Analyses</em>. Every table and model caption below carries the date it was added and the date it last changed; the EFU data behind them is the 09SEP2026 drop plus the CSF file submitted 2026-11-29.</p>
 </section>
 <section id="data-handling-notes" class="level1">
 <h1>Data Handling Notes</h1>
@@ -455,11 +471,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nrow</span>(efu_cohort)</span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(qc, <span class="at">caption =</span> <span class="st">"EFU vs master join"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(qc, <span class="at">caption =</span> <span class="st">"EFU vs master join. EFU data: 09SEP2026 drop plus CSF 2026-11-29"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>EFU vs master join</caption>
+<caption>EFU vs master join. EFU data: 09SEP2026 drop plus CSF 2026-11-29</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">check</th>
@@ -508,11 +524,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(site_file, status)</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> status, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Rows per site file by join status (MCX = Mayo + MCM)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Rows per site file by join status, EFU data as of 2026-11-29 (MCX = Mayo + MCM)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Rows per site file by join status (MCX = Mayo + MCM)</caption>
+<caption>Rows per site file by join status, EFU data as of 2026-11-29 (MCX = Mayo + MCM)</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">site_file</th>
@@ -716,11 +732,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(efu_cohort<span class="sc">$</span>discont_meld_3_raw)),</span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(efu_cohort<span class="sc">$</span>MELD3_dif_ontreatment)),</span>
 <span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(efu_cohort<span class="sc">$</span>UNOS)))</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Derived-variable counts (EFU cohort)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Derived-variable counts, EFU cohort. Last updated 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Derived-variable counts (EFU cohort)</caption>
+<caption>Derived-variable counts, EFU cohort. Last updated 2026-12-08</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">variable</th>
@@ -785,11 +801,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(efu_cohort,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>     <span class="fu">table</span>(<span class="at">listed_transplant =</span> listed_transplant,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">efu_listingstatus =</span> efu_listingstatus, <span class="at">useNA =</span> <span class="st">"ifany"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Rows: listed_transplant; columns: efu_listingstatus (NA = missing)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Rows: listed_transplant; columns: efu_listingstatus (NA = missing). Added 2026-11-16"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Rows: listed_transplant; columns: efu_listingstatus (NA = missing)</caption>
+<caption>Rows: listed_transplant; columns: efu_listingstatus (NA = missing). Added 2026-11-16</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
@@ -855,12 +871,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> t1_data,</span>
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">strata   =</span> <span class="st">"efu_listingstatus"</span>,</span>
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/table1_demographics_efu_listingstatus.csv"</span>,</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 1 - Demographics by efu_listingstatus (0 = never listed, 1 = listed at any point)"</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 1 - Demographics by efu_listingstatus (0 = never listed, 1 = listed at any point). Added 2026-09-14, last updated 2026-12-08"</span></span>
 <span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 1 - Demographics by efu_listingstatus (0 = never listed, 1 = listed at any point)</caption>
+<caption>Table 1 - Demographics by efu_listingstatus (0 = never listed, 1 = listed at any point). Added 2026-09-14, last updated 2026-12-08</caption>
 <colgroup>
 <col style="width: 28%">
 <col style="width: 4%">
@@ -2011,12 +2027,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> t1_data,</span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">strata   =</span> <span class="st">"efu_listingstatus"</span>,</span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/table2_efu_efu_listingstatus.csv"</span>,</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 2 - EFU outcomes by efu_listingstatus (0 = never listed, 1 = listed at any point)"</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 2 - EFU outcomes by efu_listingstatus (0 = never listed, 1 = listed at any point). Added 2026-11-16, last updated 2026-12-08"</span></span>
 <span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 2 - EFU outcomes by efu_listingstatus (0 = never listed, 1 = listed at any point)</caption>
+<caption>Table 2 - EFU outcomes by efu_listingstatus (0 = never listed, 1 = listed at any point). Added 2026-11-16, last updated 2026-12-08</caption>
 <colgroup>
 <col style="width: 26%">
 <col style="width: 4%">
@@ -2688,12 +2704,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">cat_vars =</span> t3_cat,</span>
 <span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> t1_data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(efu_listingstatus <span class="sc">==</span> <span class="dv">1</span>),</span>
 <span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/table3_hrs_reversal_listed.csv"</span>,</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 3 - HRS reversal and treatment characteristics, patients listed for transplant (unstratified)"</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 3 - HRS reversal and treatment characteristics, patients listed for transplant (unstratified). Added 2026-11-16, last updated 2026-12-08"</span></span>
 <span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 3 - HRS reversal and treatment characteristics, patients listed for transplant (unstratified)</caption>
+<caption>Table 3 - HRS reversal and treatment characteristics, patients listed for transplant (unstratified). Added 2026-11-16, last updated 2026-12-08</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
@@ -2941,12 +2957,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> t4a_data,</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">strata   =</span> <span class="st">"hrs_responders_cat_2"</span>,</span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/table4a_response_listed.csv"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 4a - Factors associated with overall response, patients listed for transplant (0 = no response, 1 = overall response)"</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 4a - Factors associated with overall response, patients listed for transplant (0 = no response, 1 = overall response). Added 2026-11-14, last updated 2026-12-08"</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 4a - Factors associated with overall response, patients listed for transplant (0 = no response, 1 = overall response)</caption>
+<caption>Table 4a - Factors associated with overall response, patients listed for transplant (0 = no response, 1 = overall response). Added 2026-11-14, last updated 2026-12-08</caption>
 <colgroup>
 <col style="width: 26%">
 <col style="width: 7%">
@@ -4010,12 +4026,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> t4b_data,</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">strata   =</span> <span class="st">"hrs_responders_cat_2"</span>,</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/table4b_response_transplanted.csv"</span>,</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 4b - Factors associated with overall response, patients who received a liver transplant (0 = no response, 1 = overall response)"</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 4b - Factors associated with overall response, patients who received a liver transplant (0 = no response, 1 = overall response). Added 2026-11-14, last updated 2026-12-08"</span></span>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 4b - Factors associated with overall response, patients who received a liver transplant (0 = no response, 1 = overall response)</caption>
+<caption>Table 4b - Factors associated with overall response, patients who received a liver transplant (0 = no response, 1 = overall response). Added 2026-11-14, last updated 2026-12-08</caption>
 <colgroup>
 <col style="width: 26%">
 <col style="width: 7%">
@@ -5061,12 +5077,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> t5_data,</span>
 <span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">strata   =</span> <span class="st">"terli_ae_respfail"</span>,</span>
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/table5_ae_respfail.csv"</span>,</span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes)"</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes). Added 2026-12-08"</span></span>
 <span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes)</caption>
+<caption>Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes). Added 2026-12-08</caption>
 <colgroup>
 <col style="width: 27%">
 <col style="width: 4%">
@@ -5354,11 +5370,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(t6a, <span class="st">"tables/table6a_unos_regions.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(t6a, <span class="at">caption =</span> <span class="st">"Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(t6a, <span class="at">caption =</span> <span class="st">"Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests. Added 2026-12-08."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests.</caption>
+<caption>Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests. Added 2026-12-08.</caption>
 <colgroup>
 <col style="width: 9%">
 <col style="width: 9%">
@@ -5490,11 +5506,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(t6b, <span class="st">"tables/table6b_unos_dayslt.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(t6b, <span class="at">caption =</span> <span class="st">"Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(t6b, <span class="at">caption =</span> <span class="st">"Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests. Added 2026-12-08."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests.</caption>
+<caption>Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests. Added 2026-12-08.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">OPTN region</th>
@@ -5562,12 +5578,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> efu_cohort,</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">strata   =</span> <span class="st">"listed_transplant"</span>,</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"tables/tableS1_efu_listed_transplant.csv"</span>,</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Supplementary Table S1 - EFU outcomes by listed_transplant (0 = not listed during index hospitalization, 1 = listed)"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption  =</span> <span class="st">"Supplementary Table S1 - EFU outcomes by listed_transplant (0 = not listed during index hospitalization, 1 = listed). Added 2026-09-14 as Table 2, kept as S1 on 2026-11-16"</span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Supplementary Table S1 - EFU outcomes by listed_transplant (0 = not listed during index hospitalization, 1 = listed)</caption>
+<caption>Supplementary Table S1 - EFU outcomes by listed_transplant (0 = not listed during index hospitalization, 1 = listed). Added 2026-09-14 as Table 2, kept as S1 on 2026-11-16</caption>
 <colgroup>
 <col style="width: 26%">
 <col style="width: 4%">
@@ -6259,11 +6275,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>      <span class="dv">100</span> <span class="sc">*</span> estimate, <span class="dv">100</span> <span class="sc">*</span> conf.low, <span class="dv">100</span> <span class="sc">*</span> conf.high),</span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">At risk</span><span class="st">`</span> <span class="ot">=</span> n.risk</span>
 <span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event</caption>
+<caption>Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event. Added 2026-12-08</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Group</th>
@@ -6334,11 +6350,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">df =</span> df_1,</span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">p (Gray's test)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">if_else</span>(p.value_1 <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt;0.001"</span>,</span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>                                        <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, p.value_1))) <span class="sc">%&gt;%</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Gray's test, overall response vs no response"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Gray's test, overall response vs no response. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Gray’s test, overall response vs no response</caption>
+<caption>Gray’s test, overall response vs no response. Added 2026-12-08</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Failure type</th>
@@ -6395,7 +6411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_crr</span>(a2_all,    <span class="st">"day0_meld_3"</span>,  <span class="st">"All EFU patients, day-0 MELD 3.0"</span>),</span>
 <span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_crr</span>(a2_all,    <span class="st">"admit_meld_3"</span>, <span class="st">"All EFU patients, admission MELD 3.0"</span>)</span>
 <span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>18 cases omitted due to missing values
@@ -6403,7 +6419,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event</caption>
+<caption>Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event. Added 2026-12-08</caption>
 <colgroup>
 <col style="width: 38%">
 <col style="width: 33%">
@@ -6537,14 +6553,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_crr</span>(a3, <span class="st">"day0_meld_3"</span>,  <span class="st">"90-day death, day-0 MELD 3.0"</span>),</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_crr</span>(a3, <span class="st">"admit_meld_3"</span>, <span class="st">"90-day death, admission MELD 3.0"</span>)</span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>57 cases omitted due to missing values</code></pre>
 </div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event</caption>
+<caption>Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event. Added 2026-12-08</caption>
 <colgroup>
 <col style="width: 35%">
 <col style="width: 34%">
@@ -6629,14 +6645,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_crr</span>(a4, <span class="st">"day0_meld_3"</span>,  <span class="st">"1-year death, day-0 MELD 3.0"</span>),</span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_crr</span>(a4, <span class="st">"admit_meld_3"</span>, <span class="st">"1-year death, admission MELD 3.0"</span>)</span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>57 cases omitted due to missing values</code></pre>
 </div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event</caption>
+<caption>Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event. Added 2026-12-08</caption>
 <colgroup>
 <col style="width: 35%">
 <col style="width: 34%">
@@ -6746,11 +6762,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ev</span>(a3, <span class="st">"3. 90-day death"</span>),</span>
 <span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ev</span>(a4, <span class="st">"4. 1-year death"</span>)</span>
 <span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Event counts entering each analysis"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Event counts entering each analysis. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Event counts entering each analysis</caption>
+<caption>Event counts entering each analysis. Added 2026-12-08</caption>
 <colgroup>
 <col style="width: 35%">
 <col style="width: 18%">
@@ -6848,11 +6864,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sum</span>(efu_cohort<span class="sc">$</span>discont_meld_3_n_imputed),</span>
 <span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(efu_cohort<span class="sc">$</span>discont_meld_3_raw)))</span>
 <span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632. Added 2026-12-08."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632.</caption>
+<caption>MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632. Added 2026-12-08.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Check</th>
@@ -6898,11 +6914,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>lab <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"censored"</span>, <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"death"</span>, <span class="st">"2"</span> <span class="ot">=</span> <span class="st">"transplant"</span>)</span>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(qc90, <span class="fu">table</span>(<span class="st">`</span><span class="at">registry 90-day</span><span class="st">`</span> <span class="ot">=</span> lab[<span class="fu">as.character</span>(registry)],</span>
 <span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>                 <span class="st">`</span><span class="at">EFU-derived</span><span class="st">`</span>     <span class="ot">=</span> lab[<span class="fu">as.character</span>(efu)])) <span class="sc">%&gt;%</span></span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"90-day outcome: the registry's own competing-risk variable vs the same quantity rebuilt from the EFU records"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"90-day outcome: the registry's own competing-risk variable vs the same quantity rebuilt from the EFU records. Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>90-day outcome: the registry’s own competing-risk variable vs the same quantity rebuilt from the EFU records</caption>
+<caption>90-day outcome: the registry’s own competing-risk variable vs the same quantity rebuilt from the EFU records. Added 2026-12-08</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
@@ -6940,11 +6956,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">Check =</span> <span class="st">"Patients where the two 90-day sources disagree"</span>,</span>
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">n =</span> <span class="fu">sum</span>(qc90<span class="sc">$</span>registry <span class="sc">!=</span> qc90<span class="sc">$</span>efu)) <span class="sc">%&gt;%</span></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Study IDs written to data/QC_90day_source_disagreement.csv (gitignored)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Study IDs written to data/QC_90day_source_disagreement.csv (gitignored). Added 2026-12-08"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Study IDs written to data/QC_90day_source_disagreement.csv (gitignored)</caption>
+<caption>Study IDs written to data/QC_90day_source_disagreement.csv (gitignored). Added 2026-12-08</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Check</th>

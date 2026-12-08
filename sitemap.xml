@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/analysis.html</loc>
-    <lastmod>2026-12-08T15:16:14.901Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/index.html</loc>
-    <lastmod>2026-12-08T15:16:14.901Z</lastmod>
-  </url>
-  <url>
     <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/redcap_variables.html</loc>
     <lastmod>2026-04-14T08:55:48.537Z</lastmod>
   </url>
@@ -17,11 +9,15 @@
     <lastmod>2026-09-14T20:19:43.492Z</lastmod>
   </url>
   <url>
+    <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/analysis.html</loc>
+    <lastmod>2026-12-08T18:52:41.518Z</lastmod>
+  </url>
+  <url>
     <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/derived_variables.html</loc>
     <lastmod>2026-04-14T08:55:48.537Z</lastmod>
   </url>
   <url>
-    <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/updates.html</loc>
-    <lastmod>2026-12-08T15:17:13.175Z</lastmod>
+    <loc>https://Tianqi-Ouyang.github.io/Terli-liver-transplant/index.html</loc>
+    <lastmod>2026-12-08T18:52:54.556Z</lastmod>
   </url>
 </urlset>
