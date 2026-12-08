@@ -17,19 +17,44 @@ The **Liver Transplant** sub-project of the [HARMONY Terlipressin Registry](../.
 
 | # | Table | Cohort | n | Stratifier | Rows | CSV |
 |:--|:--|:--|--:|:--|--:|:--|
-| 1 | Demographics | EFU patients with `efu_listingstatus` | 242 | `efu_listingstatus` | 47 | `tables/table1_demographics_efu_listingstatus.csv` |
-| 2 | EFU summary | same | 242 | `efu_listingstatus` | 39 | `tables/table2_efu_efu_listingstatus.csv` |
-| 3 | HRS reversal | listed (`efu_listingstatus == 1`) | 95 | none (unstratified) | 6 | `tables/table3_hrs_reversal_listed.csv` |
-| 4a | Factors associated with overall response | listed (`efu_listingstatus == 1`) | 95 | `hrs_responders_cat_2` | 58 | `tables/table4a_response_listed.csv` |
-| 4b | Factors associated with overall response | transplanted (`efu_lt == 1`) | 73 | `hrs_responders_cat_2` | 57 | `tables/table4b_response_transplanted.csv` |
-| S1 | EFU summary (superseded by Table 2) | all EFU patients | 243 | `listed_transplant` | 39 | `tables/tableS1_efu_listed_transplant.csv` |
+| 1 | Demographics | EFU patients with `efu_listingstatus` | 242 | `efu_listingstatus` | 60 | `tables/table1_demographics_efu_listingstatus.csv` |
+| 2 | EFU summary | same | 242 | `efu_listingstatus` | 43 | `tables/table2_efu_efu_listingstatus.csv` |
+| 3 | HRS reversal | listed (`efu_listingstatus == 1`) | 95 | none (unstratified) | 7 | `tables/table3_hrs_reversal_listed.csv` |
+| 4a | Factors associated with overall response | listed (`efu_listingstatus == 1`) | 95 | `hrs_responders_cat_2` | 65 | `tables/table4a_response_listed.csv` |
+| 4b | Factors associated with overall response | transplanted (`efu_lt == 1`) | 73 | `hrs_responders_cat_2` | 64 | `tables/table4b_response_transplanted.csv` |
+| 5 | Severity and respiratory failure | adverse event (`any_ae == 1`) | 42 | `terli_ae_respfail` | 14 | `tables/table5_ae_respfail.csv` |
+| 6a | OPTN / UNOS region characteristics | all EFU patients | 243 | rows are regions | 8 regions | `tables/table6a_unos_regions.csv` |
+| 6b | Days to transplant by OPTN region | transplanted (`efu_lt == 1`) | 73 | rows are regions | 7 regions | `tables/table6b_unos_dayslt.csv` |
+| S1 | EFU summary (superseded by Table 2) | all EFU patients | 243 | `listed_transplant` | 40 | `tables/tableS1_efu_listed_transplant.csv` |
 
 All tables are built with `tableone::CreateTableOne()`; the table shown on the
 page is the same matrix written to the CSV. Continuous rows are median [IQR]
 (Kruskal-Wallis / Mann-Whitney); categorical rows are n (%) (chi-squared).
 Table 3 is unstratified, so it has no p-value column.
 
-Plus a join-QC table and a cross-tabulation of the two listing definitions.
+Tables 6a and 6b are built directly (no significance tests) because the
+request asked for descriptive counts only.
+
+Plus a join-QC table, a cross-tabulation of the two listing definitions, and a
+*Data QC* section.
+
+## Time-to-event analyses
+
+Fine–Gray subdistribution hazard models (`tidycmprsk`), **overall response vs
+no response**, adjusted for age and MELD 3.0. Each is reported twice — with
+`day0_meld_3` and, because that is missing for 57 patients, with the complete
+`admit_meld_3`.
+
+| # | Outcome | Competing event | Cohort | Headline (day-0 MELD) |
+|:--|:--|:--|:--|:--|
+| 1 | RRT at any time (cumulative incidence) | death | waitlisted, n = 95 | 1-year incidence **66.7 %** (no response) vs **36.5 %** (response), Gray's p < 0.001 |
+| 2 | Liver transplantation | death | waitlisted, n = 95 | sHR 1.16 (0.69–1.95), p = 0.57 |
+| 3 | 90-day mortality | liver transplant | all EFU patients | sHR 0.67 (0.43–1.07), p = 0.093 |
+| 4 | 1-year mortality | liver transplant | all EFU patients | sHR 0.79 (0.52–1.22), p = 0.29 |
+
+The 90-day model uses the registry's own competing-risk variables so it stays
+comparable with the other HARMONY papers; the 1-year model is built from the
+EFU records, the only 1-year source.
 
 ## Project-specific derived variables
 
@@ -38,11 +63,26 @@ Plus a join-QC table and a cross-tabulation of the two listing definitions.
 | `id_key` | Normalized study ID (`UPPERCASE-PREFIX-integer`, `YAL` → `YALE`) used to join EFU files to the master |
 | `map_day0_avg` | Mean of `map_terli_day0_time0`–`time3` after recoding `0` (not measured) to `NA` |
 | `albumin_terli` | 1 if `total_albumin > 0`, else 0 |
-| `rrt_any` | 1 if any of `efu_90_rrt`, `efu_90lt_rrt`, `efu_180_rrt`, `efu_180lt_rrt`, `efu_1yr_rrt`, `efu_1yrlt_rrt` = 1, else 0 |
+| `rrt_any` | RRT at **any** time — 1 if any of the six post-discharge follow-up flags (`efu_90_rrt`, `efu_90lt_rrt`, `efu_180_rrt`, `efu_180lt_rrt`, `efu_1yr_rrt`, `efu_1yrlt_rrt`) = 1, **or** any `terli_rrtmod_day1`–`day13` ∈ {1, 2}, **or** `rrt == 1` (`rrt == 2`, "needed but not a candidate", does not count) |
 | `time_to_rrt` | `efu_daysrrtstart − days_to_terli_initiation_day0` (days from terlipressin initiation) |
 | `efu_removed` | 1 if `efu_listing == 0` and `efu_listingstatus == 1` (waitlist removal), else 0 |
 | `icu_los` | `days_to_icu_dc − days_to_icu_admit` (one negative value set to `NA`) |
+| `RRT_timepoint` | 1 if `efu_dayslt > efu_daysrrtstart`, 2 if `≤`; `NA` when either day count is missing (computable for 23 patients) |
+| `rrt_prelt` | 1 if `transplant_lt == 1` and (`efu_dayslt > days_to_rrt` or any `terli_rrtmod_dayN` ∈ {1, 2}) |
+| `rrt_postlt` | 1 if `efu_daysrrtstart ≥ efu_dayslt` |
+| `lt_90`, `lt_1yr` | 1 if transplant within 90 / 365 days of discharge; 0 when it never happened |
+| `wl_removal_90`, `wl_removal_1yr` | 1 if waitlist removal within 90 / 365 days of discharge; 0 when it never happened |
+| `UNOS` | OPTN region from the site code (MMC = 9; Mayo 1–4 = region 3, Mayo 29–43 = region 5). All 243 assigned |
+| `discont_meld_3` | MELD 3.0 from the daily labs at `N = Discont_Day`, median-imputed components; `discont_meld_3_raw` keeps the unimputed value |
+| `MELD3_dif_ontreatment` | `day0_meld_3 − discont_meld_3` |
+| `scr_terli_day0_cat`, `baseline_scr_new_2_cat` | the requested `<3 / ≥3–<5 / ≥5` bands |
+| `ana_*` | competing-risk times and statuses for the time-to-event analyses |
 | `efu_*` | EFU form fields (see *EFU Variables*); yes/no as 0/1, labs parsed with `parse_number()` |
+
+Every one of these is defined once, in
+[`Code/project_variables.R`](https://github.com/Tianqi-Ouyang/Terli-liver-transplant/blob/main/Code/project_variables.R),
+which both `docs/analysis.qmd` and `Code/export_analysis_data.R` source — so
+the published tables and the exported dataset cannot drift apart.
 
 ## Pipeline
 
@@ -52,17 +92,20 @@ flowchart TD
     C[14 site EFU CSVs<br/>09SEP2026 + CSF 29NOV2026<br/>244 rows] --> D[Normalize study IDs]
     B --> E[inner_join on id_key<br/>243 matched -> 242 with efu_listingstatus]
     D --> E
-    E --> F[map_day0_avg, numeric coercions]
-    F --> G[Table 1 — demographics<br/>by efu_listingstatus]
-    F --> H[Table 2 — EFU outcomes<br/>by listed_transplant]
-    F --> I[Table 3 — EFU outcomes<br/>by efu_listingstatus]
+    E --> F[add_project_vars&#40;&#41;<br/>Code/project_variables.R]
+    F --> G[Tables 1–5<br/>tableone::CreateTableOne]
+    F --> H[Table 6a / 6b<br/>OPTN regions, no tests]
+    F --> I[Analyses 1–4<br/>Fine–Gray competing risk]
+    F --> J[Code/export_analysis_data.R<br/>data/ — gitignored]
 ```
 
 ## Repository Structure
 
 | Path | Description |
 |:-----|:-----------|
-| `docs/analysis.qmd` | Canonical analysis — sources the shared pipeline, imports EFU data, renders Tables 1–3 with `tableone::CreateTableOne()` (the page shows the same output as the CSVs) |
+| `docs/analysis.qmd` | Canonical analysis — sources the shared pipeline, imports EFU data, renders Tables 1–6 with `tableone::CreateTableOne()` (the page shows the same output as the CSVs) and the four time-to-event analyses |
+| `Code/project_variables.R` | Every project-derived variable, in one place; sourced by `docs/analysis.qmd` **and** `Code/export_analysis_data.R` |
+| `Code/export_analysis_data.R` | Rebuilds the full patient-level dataset into `data/` (gitignored) |
 | `docs/efu_variables.qmd` | EFU REDCap data dictionary, rendered |
 | `docs/updates.qmd` | Update tracker — data drops, request history, implementation status, open decisions |
 | `docs/tables/` | CSV versions of the tables |

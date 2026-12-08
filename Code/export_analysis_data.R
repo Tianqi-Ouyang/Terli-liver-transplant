@@ -26,6 +26,10 @@ stamp    <- format(Sys.Date(), "%m%d%Y")
 
 dir.create(out_dir, showWarnings = FALSE)
 
+# Project-derived variables (shared with docs/analysis.qmd, so the exported
+# dataset and the published tables come from one definition).
+source(file.path(proj, "Code", "project_variables.R"))
+
 # -- 1. Variable provenance: the xlsx exactly as it sits on disk -------------
 # NOTE: the master xlsx was itself written by the main project's Tables.Rmd, so
 # it already CONTAINS the derived variables. The shared pipeline therefore adds
@@ -81,14 +85,7 @@ recomputed    <- shared_cols[map_lgl(shared_cols, changed_by_pipeline)]
 pipeline_names <- union(new_names, union(recomputed, intersect(known_derived, shared_cols)))
 
 # -- 3. EFU site files (same import as docs/analysis.qmd) --------------------
-norm_id <- function(x) {
-  x      <- str_trim(x)
-  prefix <- toupper(str_extract(x, "^[A-Za-z]+"))
-  prefix <- if_else(prefix == "YAL", "YALE", prefix)   # YAL-00N vs Yale-N
-  number <- as.integer(str_extract(x, "[0-9]+$"))
-  paste0(prefix, "-", number)
-}
-
+# norm_id() comes from Code/project_variables.R (YAL-00N vs Yale-N).
 efu_yesno <- c(
   "codestatus", "efu_readmit", "efu_readmit_cirrhosiscomp", "efu_readmitaki",
   "efu_status", "efu_rrt", "efu_listingstatus", "efu_listing", "efu_lt",
@@ -124,61 +121,23 @@ efu_raw <- efu_files %>%
 
 efu_names <- setdiff(names(efu_raw), "id_key")
 
-# -- 4. Project-derived variables -------------------------------------------
-map_cols <- paste0("map_terli_day0_time", 0:3)
-alb_g    <- paste0("albumintotal_terli_day", 0:13)
-alb_yn   <- paste0("albumin_terli_day", 0:13)
+# -- 4/5. Merge, then add every project-derived variable ---------------------
+# All project variables are built by add_project_vars() in
+# Code/project_variables.R, on the joined frame, so this export and
+# docs/analysis.qmd can never disagree.
+project_names <- lt_project_vars
 
-master <- master %>%
-  mutate(
-    id_key = norm_id(subjectid),
+master <- master %>% mutate(id_key = norm_id(subjectid))
 
-    # Day-0 MAP: a recorded 0 mmHg means "not measured", so blank it first.
-    across(all_of(map_cols), ~ na_if(as.numeric(.x), 0)),
-    map_day0_avg = rowMeans(across(all_of(map_cols)), na.rm = TRUE),
-    map_day0_avg = if_else(is.nan(map_day0_avg), NA_real_, map_day0_avg),
-    map_day0_n_readings = rowSums(!is.na(across(all_of(map_cols)))),
-
-    # QC flag for total_albumin (shared pipeline: sum of albumintotal_terli_day0..13
-    # with na.rm = TRUE). Albumin was recorded as given on some day but the grams
-    # were never entered, so this patient's 0 g is missing data, not a true zero.
-    total_albumin_incomplete = if_else(
-      rowSums(across(all_of(alb_yn), ~ as.numeric(.x) == 1), na.rm = TRUE) > 0 &
-        rowSums(!is.na(across(all_of(alb_g)))) == 0,
-      1, 0
-    ),
-    albumin_days_recorded = rowSums(!is.na(across(all_of(alb_g)))),
-
-    # --- Variables defined in the 2026-11-16 request ---------------------
-    albumin_terli = if_else(total_albumin > 0, 1, 0),
-    icu_los       = as.numeric(days_to_icu_dc) - as.numeric(days_to_icu_admit),
-    icu_los       = if_else(icu_los < 0, NA_real_, icu_los)
-  )
-
-project_names <- c("id_key", "map_day0_avg", "map_day0_n_readings",
-                   "total_albumin_incomplete", "albumin_days_recorded",
-                   "albumin_terli", "rrt_any", "time_to_rrt", "efu_removed", "icu_los",
-                   "efu_available", "in_analysis_cohort", "in_table1_cohort")
-
-# -- 5. Merge: keep all 243 master patients, flag who has EFU data -----------
 analysis_data <- master %>%
   left_join(efu_raw, by = "id_key") %>%
   mutate(
-    # Any post-discharge RRT at 90 d / 180 d / 1 yr (overall or post-transplant)
-    rrt_any = if_else(rowSums(across(all_of(c("efu_1yrlt_rrt", "efu_1yr_rrt",
-      "efu_180lt_rrt", "efu_180_rrt", "efu_90lt_rrt", "efu_90_rrt")),
-      ~ as.numeric(.x) == 1), na.rm = TRUE) > 0, 1, 0),
-    # Days from terlipressin initiation to RRT start (EFU field, post-join)
-    time_to_rrt = as.numeric(efu_daysrrtstart) - as.numeric(days_to_terli_initiation_day0),
-    # Listed at some point but not listed at last follow-up = waitlist removal
-    efu_removed = if_else(as.numeric(efu_listing) == 0 &
-                            as.numeric(efu_listingstatus) == 1, 1, 0, missing = 0),
-
     efu_available      = if_else(id_key %in% efu_raw$id_key, 1, 0),
     in_analysis_cohort = efu_available,                                  # Table 2
     in_table1_cohort   = if_else(efu_available == 1 &
                                    !is.na(efu_listingstatus), 1, 0)      # Tables 1 & 3
   ) %>%
+  add_project_vars() %>%
   relocate(subjectid, id_key, efu_center, efu_subjectid,
            efu_available, in_analysis_cohort, in_table1_cohort)
 
@@ -220,6 +179,11 @@ export_log <- tibble(
     "Analysis cohort: in_analysis_cohort == 1 (Table 2)",
     "Table 1 / 3 cohort: in_table1_cohort == 1",
     "total_albumin_incomplete == 1 (0 g is missing, not a true zero)",
+    "rrt_any == 1 (RRT at any time, 2026-12-08 definition)",
+    "RRT_timepoint computable (both EFU day counts)",
+    "discont_meld_3 median-imputed (>= 1 component)",
+    "discont_meld_3 impossible lab values screened to NA",
+    "UNOS region assigned",
     "Note"
   ),
   value = c(
@@ -235,6 +199,11 @@ export_log <- tibble(
     sum(analysis_data$in_analysis_cohort == 1),
     sum(analysis_data$in_table1_cohort == 1),
     sum(analysis_data$total_albumin_incomplete == 1),
+    sum(analysis_data$rrt_any == 1),
+    sum(!is.na(analysis_data$RRT_timepoint)),
+    sum(analysis_data$discont_meld_3_n_imputed > 0),
+    sum(analysis_data$discont_meld_3_n_screened),
+    sum(!is.na(analysis_data$UNOS)),
     "PATIENT-LEVEL DATA - keep in data/ (gitignored). Never commit or publish."
   )
 )

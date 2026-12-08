@@ -11,25 +11,68 @@ What changed, when, and which request asked for it. Newest first.
 
 | | Requested | Built | Pending |
 |:--|--:|--:|--:|
-| Derived variables | 15 | **5** | 10 |
-| Tables | 6 (+S1) | **5 (+S1)** | Table 5, Table 6 |
-| Table rows | — | Tables 1–4 at the 16 Nov row lists | 26 added rows across Tables 1–4 |
-| Time-to-event analyses | 4 | 0 | all 4 |
+| Derived variables | 15 | **15** | — |
+| Tables | 6 (+S1) | **7 (+S1)** | — |
+| Table rows | — | **all** 16 Nov / 6 Dec row lists | — |
+| Time-to-event analyses | 4 | **4** | — |
 
-The site currently reflects the **16 Nov 2026** request plus the 29 Nov CSF
-data drop. The 6 Dec revisions are **not yet applied**. Three decisions were
-settled on 7 Dec and three remain open — see below.
+**Everything requested is built.** The site reflects the **6 Dec 2026**
+request, the four definitions the study team confirmed on **8 Dec**, and the
+29 Nov CSF data drop. Two items are waiting on the study team rather than on
+analysis — a chart review of 2 patients and a second coding pass on
+`RRT_timepoint` — see *Waiting on the study team*.
 
 ## Data updates
 
 | Date | Change | Effect |
 |:--|:--|:--|
+| 2026-12-08 | Dataset re-exported as `data/LT_EFU_analysis_data_12082026.xlsx` / `.rds` (243 × 1787) with all 10 new variables | 46 project-derived columns, up from 10. Every project variable now lives in `Code/project_variables.R`, sourced by `docs/analysis.qmd` **and** the export script, so the page and the dataset cannot drift |
 | 2026-11-29 | **CSF site file** (`CSF_11292026.csv`, 22 rows) added to the EFU import, kept in the project's `data/` folder | Analytic cohort **220 → 242**; listed 84 → 95; transplanted 63 → 73. All 22 rows match a master patient and carry a listing status, so **all 243 master patients now have EFU data**. 14 files, 244 rows, 243 matched |
 | 2026-09-09 | Original 13 site EFU files (`Finalized Files/09SEP2026/`) | 222 rows → 221 matched → 220 with a listing status |
 
 One EFU row still does not match: a CCF study ID that is not in the locked master.
 
 ## Request history
+
+### 8 Dec 2026 — definitions confirmed, everything built {#dec8}
+
+The study team settled the four open definitions and the whole outstanding
+list was implemented in one pass.
+
+| # | Question | Answer | Effect |
+|:--|:--|:--|:--|
+| 1 | `rrt_any` — keep the follow-up flags only, or widen? | Keep as-is **and add** `terli_rrtmod_dayN ∈ {1, 2}` and `rrt = 1` | `rrt_any` **21 → 87 / 243**. The three arms contribute 21 / 27 / 75; the result is a strict superset of in-hospital RRT (`rrt_2`). `rrt == 2` ("needed RRT but not a candidate") does not count |
+| 2 | `RRT_timepoint` scope | Keep the denominator at ~22 for now; the index-hospitalization transplant + in-hospital RRT group needs more coding | Computable for **23** patients (12 RRT before transplant, 11 on/after). 15 patients have `rrt_any = 1` and `efu_lt = 1` but no EFU RRT start date — flagged in *Data QC* for the second pass |
+| 3 | Tables 4a / 4b creatinine | Report the **baseline and day 0**, let authors choose | Both `baseline_scr_new_2` and `scr_terli_day0` appear banded in 4a and 4b. Day 0 splits 55 / 38 / 2 (4a) and 38 / 33 / 2 (4b); the baseline's `≥5` band is **empty** in both, as expected for a pre-admission value |
+| 4 | MMC's OPTN region | **9** | All 243 patients assigned. Regions 1 / 2 / 3 / 4 / 5 / 7 / 9 / 10 = 52 / 13 / 13 / 15 / 44 / 39 / 4 / 63 |
+| 5 | Primary outcome for the 90-day and 1-year models | **Death**, with liver transplant as the competing event | Analyses 3 and 4 built as Fine–Gray models for death |
+
+Delivered with it:
+
+| Deliverable | Result |
+|:--|:--|
+| 10 new variables | `RRT_timepoint`, `discont_meld_3`, `MELD3_dif_ontreatment`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`, `UNOS` — all built |
+| Table 1 | 47 → **60 rows** (+`HRS_reversal_new`, `discont_meld_3`, `MELD3_dif_ontreatment`, `any_ae`, 8 AE flags, `noso_infection`) |
+| Table 2 | 39 → **43 rows** (+`MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `any_ae`) |
+| Table 3 | 6 → **7 rows** (+`UNOS`) |
+| Table 4a / 4b | **65 / 64 rows** (+7 new variables and both banded creatinines) |
+| Table 5 | New — `any_ae == 1` (n = 42, 19 vs 23 by `terli_ae_respfail`), 14 rows |
+| Table 6a / 6b | New — OPTN region characteristics, and days to transplant by region. No tests, median [IQR] and n (%) |
+| Analyses 1–4 | Built; see the headline results below |
+| Refactor | All project variables moved into `Code/project_variables.R`, shared by the page and the export script |
+
+#### Headline results
+
+| # | Analysis | Result (day-0 MELD 3.0 adjustment) |
+|:--|:--|:--|
+| 1 | RRT cumulative incidence, waitlisted cohort | 1-year incidence **66.7 %** (no response) vs **36.5 %** (overall response); Gray's p **< 0.001** |
+| 2 | Time to liver transplant (death competing), waitlisted | sHR **1.16** (0.69–1.95), p = 0.57 |
+| 3 | 90-day mortality (transplant competing) | sHR **0.67** (0.43–1.07), p = 0.093; with the complete `admit_meld_3`, **0.56** (0.38–0.84), p = 0.005 |
+| 4 | 1-year mortality (transplant competing) | sHR **0.79** (0.52–1.22), p = 0.29; with `admit_meld_3`, **0.70** (0.48–1.01), p = 0.056 |
+
+`MELD3_dif_ontreatment` separates the response groups sharply in both Table 4
+cohorts: responders fell 7.5 MELD 3.0 points on treatment, non-responders 0
+(4a) or rose 1 (4b), p < 0.001.
 
 ### 6 Dec 2026 — `LT Request 06DEC2026.docx` {#dec6}
 
@@ -44,7 +87,8 @@ which resolve questions raised during the 16 Nov build:
 | 4 | **Table 1**: `albumintotal_terli_dayX` → `albumintotal_terli_dayN`; cohort line now reads `n=?` | Naming only. The row is the summed `total_albumin` |
 
 Everything else — the 10 new variables, UNOS regions, Tables 5 and 6, and the
-four time-to-event analyses — is unchanged from 16 Nov and still pending.
+four time-to-event analyses — was unchanged from 16 Nov and is now built; see
+the 8 Dec entry above.
 
 ### 16 Nov 2026 — `LT Request 16NOV2026.docx` {#nov16}
 
@@ -53,14 +97,14 @@ The large expansion. Still being implemented.
 | Area | Requested | Status |
 |:--|:--|:--|
 | Variables | `albumin_terli`, `rrt_any`, `time_to_rrt`, `efu_removed`, `icu_los` | **Built** 2026-11-16 |
-| Variables | `RRT_timepoint`, `discont_meld_3`, `MELD3_dif_ontreatment`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`, `UNOS` | Pending |
-| Table 1 | +16 rows (`HRS_reversal_new`, `discont_meld_3`, `MELD3_dif_ontreatment`, `any_ae`, 9 AE flags, `noso_infection`) | Pending |
-| Table 2 | +4 rows (`MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `any_ae`) | Pending |
-| Table 3 | +1 row (`UNOS`) | Pending |
-| Table 4a / 4b | +7 rows (`MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`) | Pending |
-| Table 5 | New — cohort `any_ae == 1`, column `terli_ae_respfail`, 14 rows | Pending |
-| Table 6 | New — UNOS region characteristics | Pending |
-| Analyses | RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), all adjusted for age / MELD 3.0 | Pending |
+| Variables | `RRT_timepoint`, `discont_meld_3`, `MELD3_dif_ontreatment`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`, `UNOS` | **Built** 2026-12-08 |
+| Table 1 | +13 rows (`HRS_reversal_new`, `discont_meld_3`, `MELD3_dif_ontreatment`, `any_ae`, 8 AE flags, `noso_infection`; `day0_meld_3` was already a row) | **Built** 2026-12-08 |
+| Table 2 | +4 rows (`MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `any_ae`) | **Built** 2026-12-08 |
+| Table 3 | +1 row (`UNOS`) | **Built** 2026-12-08 |
+| Table 4a / 4b | +7 rows and both banded creatinines | **Built** 2026-12-08 |
+| Table 5 | New — cohort `any_ae == 1`, column `terli_ae_respfail`, 14 rows | **Built** 2026-12-08 |
+| Table 6 | New — UNOS region characteristics (6a) and days to transplant by region (6b) | **Built** 2026-12-08 |
+| Analyses | RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), all adjusted for age / MELD 3.0 | **Built** 2026-12-08 |
 
 ### 16 Nov 2026 — revised table spec (in session) {#nov16b}
 
@@ -129,26 +173,32 @@ RRT is recorded solely as a start date. See the open question below.
 |:--|:--|:--|
 | 2026-12-07 | **2 patients have `efu_lt == 1` but `efu_listingstatus == 0`** — transplanted without a recorded listing. One at CSF, one at MGH. Study IDs are in `data/QC_lt_without_listing.csv` (gitignored) | Flagged as a likely data-entry error; pending manual chart review. Correcting both to `efu_listingstatus = 1` would grow the listed cohort from 95 to 97 and the Table 3 / 4a denominators with it |
 
-## Decisions still open
+## Waiting on the study team
 
-| # | Question | Why it matters |
+Nothing here blocks the analysis — the tables and models are complete. These
+are decisions or chart reviews only the study team can make.
+
+| # | Item | Why it matters |
 |:--|:--|:--|
-| 1 | Should `rrt_any` be widened to "RRT at any time" (e.g. `efu_rrt == 1` or any `efu_daysrrtstart`), or stay as the six follow-up flags? | It is a Table 1 and Table 4 row. As built it captures 21 patients; the broader reading captures 42–75. This also decides whether `RRT_timepoint`'s denominator is 13 or 23 |
-| 2 | Table 4a lists `scr_terli_dayN` — which day is **N**: `Discont_Day` (as for `discont_meld_3`) or day 0 (as Table 4b spells out)? | Changes the banded creatinine row |
-| 3 | Competing-risk models: `day0_meld_3` only, or duplicates with `admit_meld_3` / imputed components? | `day0_meld_3` is missing for 57 patients, shrinking the adjusted models |
+| 1 | Chart review of the **2 patients transplanted with no listing record** (`efu_lt = 1`, `efu_listingstatus = 0`; one CSF, one MGH). Study IDs in `data/QC_lt_without_listing.csv` (gitignored) | Correcting both to `efu_listingstatus = 1` grows the listed cohort 95 → 97 and the Table 3 / 4a denominators with it |
+| 2 | Second coding pass on `RRT_timepoint` for the **15 patients** with `rrt_any = 1` and `efu_lt = 1` but no EFU RRT start date — transplanted during the index hospitalization with in-hospital RRT | Would raise the computable denominator above 23. Needs a rule for comparing an in-hospital RRT day with an in-hospital transplant day |
+| 3 | The **15 patients** whose 90-day outcome differs between the registry's own variables and the same quantity rebuilt from the EFU records. Study IDs in `data/QC_90day_source_disagreement.csv` (gitignored) | 6 are registry-censored but EFU-dead, 6 the reverse. The 90-day model currently uses the registry variables (comparable with the other HARMONY papers); the 1-year model has only the EFU source |
+| 4 | **65 of 243 patients (27 %)** need at least one median-imputed MELD 3.0 component at `Discont_Day` (131 values in all); `inr_terli_dayN` is the weakest field | `discont_meld_3_raw` (178 complete) is reported alongside, so a sensitivity analysis is available if the imputation is judged too heavy |
+| 5 | Two **impossible values** in the daily labs at `Discont_Day` — a sodium of 1414 mmol/L and an INR of 30.9 — are screened to `NA` and imputed | Left in place they produced a MELD 3.0 of −632. Worth correcting at source; the day-0 fields have no such errors |
 
 ## Outstanding work
 
-Confirmed against the yellow highlighting in `LT Request 06DEC2026.docx` —
-the highlighted items match this list exactly:
+None. Every item highlighted in `LT Request 06DEC2026.docx` is built and on
+the site:
 
-| Deliverable | Detail |
+| Deliverable | Where |
 |:--|:--|
-| 10 variables | `RRT_timepoint`, `discont_meld_3`, `MELD3_dif_ontreatment`, `rrt_prelt`, `rrt_postlt`, `lt_90`, `lt_1yr`, `wl_removal_90`, `wl_removal_1yr`, `UNOS` |
-| Table 1 | +16 rows: `HRS_reversal_new`, `discont_meld_3`, `MELD3_dif_ontreatment`, `day0_meld_3`, `any_ae`, 9 AE flags, `noso_infection` |
-| Table 2 | +4 rows: `MELD3_dif_ontreatment`, `day0_meld_3`, `discont_meld_3`, `any_ae` |
-| Table 3 | +1 row: `UNOS` |
-| Table 4a / 4b | +7 rows and the banded `scr_terli_*` row |
-| Table 5 | Cohort `any_ae == 1`, column `terli_ae_respfail`, 14 rows |
-| Table 6 | UNOS region characteristics |
-| Analyses | RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), adjusted for age / MELD 3.0 |
+| 10 variables | `Code/project_variables.R`, listed on the *Analysis* page under *Derived Variables* |
+| Table 1 (60 rows) | *Analysis* → Table 1, `docs/tables/table1_demographics_efu_listingstatus.csv` |
+| Table 2 (43 rows) | *Analysis* → Table 2 |
+| Table 3 (7 rows) | *Analysis* → Table 3 |
+| Table 4a / 4b (65 / 64 rows) | *Analysis* → Table 4 |
+| Table 5 (14 rows, n = 42) | *Analysis* → Table 5 |
+| Table 6a / 6b | *Analysis* → Table 6 |
+| Analyses 1–4 | *Analysis* → Additional Analyses |
+| Data QC | *Analysis* → Data QC |

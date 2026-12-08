@@ -29,7 +29,11 @@ status (see *Join QC*).
 | 3 — HRS reversal | Listed (`efu_listingstatus == 1`) | none (unstratified) | Route, albumin use, HRS response and reversal |
 | 4a — Response factors | Listed (`efu_listingstatus == 1`) | `hrs_responders_cat_2` | Baseline / day-0 severity, RRT, EFU outcomes, ICU & discharge, adverse events |
 | 4b — Response factors | Transplanted (`efu_lt == 1`) | `hrs_responders_cat_2` | Same rows, minus the constant `efu_lt` |
+| 5 — Severity and respiratory failure | Patients with an adverse event (`any_ae == 1`) | `terli_ae_respfail` | Admission severity, albumin, ICU, HRS criteria |
+| 6 — OPTN / UNOS regions | 6a EFU patients, 6b transplanted (`efu_lt == 1`) | rows are regions | MELD 3.0 on treatment, listing and transplant rates; days to transplant |
 | S1 — EFU summary | EFU patients | `listed_transplant` | Superseded by Table 2; kept from the earlier request |
+
+Four time-to-event analyses follow the tables — see *Additional Analyses*.
 
 # Data Handling Notes
 
@@ -41,6 +45,11 @@ status (see *Join QC*).
 | Albumin during therapy | `albumintotal_terli_dayN` = grams given on day N; the requested `albumintotal_terli_dayX` row is the shared `total_albumin` (sum over days 0–13; nothing is recorded after `Discont_Day`). `alb_terli_dayN` is *serum* albumin and is not used. |
 | Below-detection labs | One `efu_lttbili` value is a `<x.x` string; `readr::parse_number()` keeps the limit value. |
 | Missing stratifier | The patient with no `efu_listingstatus` is excluded from Tables 1–4 (n = 242, and 95 / 73 in the listed and transplanted cohorts). Only Supplementary Table S1, which strata on `listed_transplant`, uses all 243. |
+| RRT at any time | `rrt_any` is the union of three sources (study team, 2026-12-08): the six post-discharge follow-up flags, the daily `terli_rrtmod_day1..13` modality fields, and the index-hospitalization `rrt == 1`. `rrt == 2` ("needed RRT but not a candidate") does **not** count. |
+| MELD 3.0 at discontinuation | Components are the daily labs at `N = Discont_Day`; missing components are median-imputed (study team, 2026-12-01) and `discont_meld_3_raw` keeps the unimputed value. Impossible values are screened to `NA` first — see *Data QC*. |
+| Creatinine bands | Both the pre-admission baseline (`baseline_scr_new_2`) and the day-0 (`scr_terli_day0`) creatinine are banded `<3 / ≥3–<5 / ≥5` in Tables 4a and 4b, so authors can choose (study team, 2026-12-08). |
+| OPTN region | `UNOS` from the request's site table, with MMC = region 9 (study team, 2026-12-08) and Mayo split by study-ID range (1–4 = Florida, region 3; 29–43 = Arizona, region 5). All 243 patients are assigned. |
+| Variable definitions | Every project-derived variable lives in `Code/project_variables.R`, sourced by this page **and** by `Code/export_analysis_data.R`, so the published tables and the exported dataset cannot drift apart. |
 
 ```{r setup}
 #| include: false
@@ -57,6 +66,9 @@ source(knitr::purl(
   output = tempfile(fileext = ".R"),
   quiet  = TRUE
 ))
+
+# Project-derived variables (shared with Code/export_analysis_data.R).
+source("../Code/project_variables.R")
 
 dir.create("tables", showWarnings = FALSE)
 ```
@@ -85,15 +97,9 @@ used for the join.
 efu_dir <- "/Users/to909/Partners HealthCare Dropbox/Tianqi Ouyang/Extended Data Collection/Finalized Files/09SEP2026"
 
 # Study IDs differ in formatting between REDCap exports (e.g. `YAL-003` in the
-# EFU file vs `Yale-3` in the master). Normalize both sides to
-# `<UPPERCASE PREFIX>-<integer>` before joining.
-norm_id <- function(x) {
-  x      <- str_trim(x)
-  prefix <- toupper(str_extract(x, "^[A-Za-z]+"))
-  prefix <- if_else(prefix == "YAL", "YALE", prefix)
-  number <- as.integer(str_extract(x, "[0-9]+$"))
-  paste0(prefix, "-", number)
-}
+# EFU file vs `Yale-3` in the master). Both sides are normalized to
+# `<UPPERCASE PREFIX>-<integer>` by `norm_id()` from Code/project_variables.R
+# before joining.
 
 # Field types from the EFU data dictionary
 efu_yesno <- c(
@@ -180,65 +186,68 @@ bind_rows(
 
 # Derived Variables
 
+All project-derived variables are built by `add_project_vars()` in
+[`Code/project_variables.R`](https://github.com/Tianqi-Ouyang/Terli-liver-transplant/blob/main/Code/project_variables.R),
+which `Code/export_analysis_data.R` also calls — so the numbers on this page
+and the numbers in the exported dataset come from one definition.
+
+| Variable | Definition |
+|:--|:--|
+| `map_day0_avg` | mean of `map_terli_day0_time0..3` after recoding `0` (not measured) to `NA` |
+| `albumin_terli` | `1` if `total_albumin > 0` |
+| `icu_los` | `days_to_icu_dc − days_to_icu_admit` (one negative value set to `NA`) |
+| `rrt_any` | RRT at any time: the six post-discharge follow-up flags **OR** any `terli_rrtmod_day1..13 ∈ {1, 2}` **OR** `rrt == 1` |
+| `time_to_rrt` | `efu_daysrrtstart − days_to_terli_initiation_day0` |
+| `efu_removed` | `efu_listing == 0` and `efu_listingstatus == 1` (removed from the waitlist) |
+| `RRT_timepoint` | `1` if `efu_dayslt > efu_daysrrtstart`, `2` if `≤`; `NA` when either day count is missing |
+| `rrt_prelt` | `transplant_lt == 1` and (`efu_dayslt > days_to_rrt` or any `terli_rrtmod_dayN ∈ {1, 2}`) |
+| `rrt_postlt` | `efu_daysrrtstart ≥ efu_dayslt` |
+| `lt_90` / `lt_1yr` | transplant within 90 / 365 days of discharge; `0` when it never happened |
+| `wl_removal_90` / `_1yr` | waitlist removal within 90 / 365 days of discharge; `0` when it never happened |
+| `UNOS` | OPTN region from the site code (MMC = 9; Mayo 1–4 = 3, Mayo 29–43 = 5) |
+| `discont_meld_3` | MELD 3.0 from the daily labs at `N = Discont_Day`, median-imputed components |
+| `MELD3_dif_ontreatment` | `day0_meld_3 − discont_meld_3` |
+| `scr_terli_day0_cat`, `baseline_scr_new_2_cat` | the requested `<3 / ≥3–<5 / ≥5` bands |
+| `ana_*` | competing-risk times and statuses for the *Additional Analyses* |
+
 ```{r derived}
 #| code-summary: "Show derived variables"
 t1_numeric <- c(
   "age", "admit_meld_3", "day0_meld_3", "baseline_scr_new", "baseline_scr",
   "tbili_admit", "inr_admit", "sodium_admit", "albumin_admit", "map_day0_avg",
   "aclf_grade", "clif_c_score", "Discont_Day", "total_albumin",
-  "totalalbumin_before_terli", "albvolume_before_terli", "time_to_rrt"
+  "totalalbumin_before_terli", "albvolume_before_terli", "time_to_rrt",
+  "discont_meld_3", "MELD3_dif_ontreatment"
 )
 
-# Post-discharge RRT fields that feed rrt_any
-rrt_any_cols <- c("efu_1yrlt_rrt", "efu_1yr_rrt", "efu_180lt_rrt",
-                  "efu_180_rrt", "efu_90lt_rrt", "efu_90_rrt")
-
 efu_cohort <- efu_cohort %>%
-  mutate(
-    # Average of the four day-0 MAP readings. A recorded 0 mmHg is a
-    # "not measured" placeholder, so it is set to NA before averaging.
-    across(
-      c(map_terli_day0_time0, map_terli_day0_time1,
-        map_terli_day0_time2, map_terli_day0_time3),
-      ~ na_if(as.numeric(.x), 0)
-    ),
-    map_day0_avg = rowMeans(
-      across(c(map_terli_day0_time0, map_terli_day0_time1,
-               map_terli_day0_time2, map_terli_day0_time3)),
-      na.rm = TRUE
-    ),
-    map_day0_avg = if_else(is.nan(map_day0_avg), NA_real_, map_day0_avg),
-    # --- Variables defined in the 2026-11-16 request ---------------------
-    # Any albumin given during terlipressin therapy.
-    albumin_terli = if_else(total_albumin > 0, 1, 0),
-
-    # Any RRT recorded at ANY post-discharge follow-up point (90 d, 180 d,
-    # 1 yr; overall or post-transplant). Blank follow-up fields count as "no".
-    rrt_any = if_else(
-      rowSums(across(all_of(rrt_any_cols), ~ as.numeric(.x) == 1), na.rm = TRUE) > 0, 1, 0),
-
-    # Days from terlipressin initiation (not admission) to RRT start.
-    time_to_rrt = as.numeric(efu_daysrrtstart) - as.numeric(days_to_terli_initiation_day0),
-
-    # Listed at some point but not listed at last follow-up = removed from the
-    # waitlist. Anything else (including missing) counts as not removed.
-    efu_removed = if_else(
-      as.numeric(efu_listing) == 0 & as.numeric(efu_listingstatus) == 1, 1, 0, missing = 0),
-
-    # ICU length of stay; one record discharges before admission, so drop it.
-    icu_los = as.numeric(days_to_icu_dc) - as.numeric(days_to_icu_admit),
-    icu_los = if_else(icu_los < 0, NA_real_, icu_los),
-
-    across(all_of(t1_numeric), as.numeric)
-  )
+  add_project_vars() %>%
+  mutate(across(all_of(t1_numeric), as.numeric))
 
 tibble(
-  `map_day0_avg` = c("non-missing", "readings used per patient (median)"),
-  value = c(
-    sum(!is.na(efu_cohort$map_day0_avg)),
-    median(rowSums(!is.na(efu_cohort[, paste0("map_terli_day0_time", 0:3)])))
-  )
-) %>% knitr::kable()
+  variable = c("map_day0_avg (non-missing)",
+               "map_day0_avg readings used per patient (median)",
+               "rrt_any == 1",
+               "  - from the 6 follow-up flags",
+               "  - from terli_rrtmod_day1..13",
+               "  - from rrt == 1 (index hospitalization)",
+               "RRT_timepoint (computable)",
+               "discont_meld_3 (median-imputed, non-missing)",
+               "discont_meld_3_raw (no imputation)",
+               "MELD3_dif_ontreatment (non-missing)",
+               "UNOS assigned"),
+  n = c(sum(!is.na(efu_cohort$map_day0_avg)),
+        median(efu_cohort$map_day0_n_readings),
+        sum(efu_cohort$rrt_any == 1),
+        sum(efu_cohort$rrt_any_followup == 1),
+        sum(efu_cohort$rrt_any_modality == 1),
+        sum(efu_cohort$rrt_any_inhosp == 1),
+        sum(!is.na(efu_cohort$RRT_timepoint)),
+        sum(!is.na(efu_cohort$discont_meld_3)),
+        sum(!is.na(efu_cohort$discont_meld_3_raw)),
+        sum(!is.na(efu_cohort$MELD3_dif_ontreatment)),
+        sum(!is.na(efu_cohort$UNOS)))
+) %>% knitr::kable(caption = "Derived-variable counts (EFU cohort)")
 ```
 
 ## Listing status: index hospitalization vs EFU
@@ -278,7 +287,12 @@ t1_all_vars <- c(
   "terli_route_day0", "Discont_Day", "total_albumin",
   "albumin_before_terli", "totalalbumin_before_terli", "albvolume_before_terli",
   "hrs_responders", "hrs_responders_cat_2",
-  "HRS_criteria_3", "rrt_any", "time_to_rrt"
+  "HRS_criteria_3", "rrt_any", "time_to_rrt",
+  # --- added for the 2026-12-06 request ---
+  "HRS_reversal_new", "discont_meld_3", "MELD3_dif_ontreatment",
+  "any_ae", "terli_ae_abdpain", "terli_ae_nausea", "terli_ae_diarrhea",
+  "terli_ae_volover", "terli_ae_brady", "terli_7", "terli_8",
+  "terli_ae_respfail", "noso_infection"
 )
 t1_cat_vars <- setdiff(t1_all_vars, t1_numeric)
 
@@ -314,11 +328,17 @@ efu_vars <- c(
   "efu_180lt_scr", "efu_180lt_rrt", "efu_1yr_scr", "efu_1yr_rrt", "efu_1yr_readmit",
   "efu_1yrlt_scr", "efu_1yrlt_rrt"
 )
+
+# Added for the 2026-12-06 request. Kept out of `efu_vars` so Supplementary
+# Table S1 stays the EFU-fields-only table it was built as.
+t2_vars     <- c(efu_vars, "MELD3_dif_ontreatment", "day0_meld_3",
+                 "discont_meld_3", "any_ae")
 efu_cat_vars <- intersect(efu_vars, efu_yesno)
+t2_cat_vars  <- c(efu_cat_vars, "any_ae")
 
 create_table_one(
-  all_vars = efu_vars,
-  cat_vars = efu_cat_vars,
+  all_vars = t2_vars,
+  cat_vars = t2_cat_vars,
   data     = t1_data,
   strata   = "efu_listingstatus",
   output   = "tables/table2_efu_efu_listingstatus.csv",
@@ -353,7 +373,8 @@ create_table_one_overall <- function(all_vars, data, output,
 }
 
 t3_vars <- c("terli_route_day0", "albumin_terli", "total_albumin",
-             "hrs_responders", "hrs_responders_cat_2", "HRS_reversal_new")
+             "hrs_responders", "hrs_responders_cat_2", "HRS_reversal_new",
+             "UNOS")
 t3_cat  <- setdiff(t3_vars, "total_albumin")
 
 create_table_one_overall(
@@ -374,38 +395,31 @@ complete + partial) in two cohorts: **4a** patients listed for transplant at
 any point (`efu_listingstatus == 1`) and **4b** patients who received a liver
 transplant (`efu_lt == 1`).
 
-Three requested rows are derived rather than stored; `rrt_any` and
-`time_to_rrt` use the definitions given in the 2026-11-16 request:
+Four requested rows are derived rather than stored:
 
 | Requested | Used | Why |
 |:--|:--|:--|
-| `icu_los` | derived | `days_to_icu_dc − days_to_icu_admit` (123 patients; one negative value set to `NA`) |
+| `scr_terli_dayN` (banded) | `scr_terli_day0_cat` | day 0 confirmed by the study team, 2026-12-08 |
+| `icu_los` | derived | `days_to_icu_dc − days_to_icu_admit` (122 patients; one negative value set to `NA`) |
 | `map_terli_day0_time{0-3}` (avg) | `map_day0_avg` | the day-0 MAP average already used in Table 1 |
 | `discont_reason_terli_dayN` | `discont_reason_terli` | the shared pipeline's value taken at `Discont_Day` |
 
-::: {.callout-warning}
-## `baseline_scr_new_2` does not fit the <3 / ≥3–<5 / ≥5 cut
+::: {.callout-note}
+## Both creatinine bands are reported
 
-`baseline_scr_new_2` is the **pre-admission baseline** creatinine (median 1.11,
-max 3.66 mg/dL), so the requested bands put 208 patients in `<3`, 8 in
-`≥3–<5` and **0 in `≥5`** — the top band is empty and the row is effectively
-binary. The table below uses the bands exactly as requested. Those thresholds
-fit a peak/presenting creatinine instead: `scr_terli_day0` splits 146 / 87 / 10
-and `peakhospit_scr` splits 92 / 111 / 38. Say which variable you intended and
-the row can be swapped.
+The study team asked for the baseline **and** the day-0 creatinine so authors
+can choose (2026-12-08), so both `baseline_scr_new_2` and `scr_terli_day0`
+appear banded `<3 / ≥3–<5 / ≥5` in 4a and 4b. They behave very differently:
+`baseline_scr_new_2` is the **pre-admission** baseline (median 1.11, max 3.66
+mg/dL), so its top band is **empty** in both cohorts and the row is
+effectively binary; `scr_terli_day0`, the creatinine at terlipressin start,
+populates all three.
 :::
 
 ```{r table4-derived}
 #| code-summary: "Show Table 4 derived variables"
-t4_data <- efu_cohort %>%
-  mutate(
-    # Requested bands, applied to baseline_scr_new_2 exactly as specified.
-    baseline_scr_new_2_cat = cut(
-      as.numeric(baseline_scr_new_2),
-      breaks = c(-Inf, 3, 5, Inf), right = FALSE,
-      labels = c("<3", ">=3 to <5", ">=5")
-    )
-  )
+# Both banded creatinine variables are already built by add_project_vars().
+t4_data <- efu_cohort
 
 t4_numeric <- c(
   "day0_meld", "day0_meld_na", "day0_meld_3",
@@ -417,11 +431,13 @@ t4_numeric <- c(
   "efu_90_scr", "efu_90_readmit", "efu_90lt_scr",
   "efu_180_scr", "efu_180_readmit", "efu_180lt_scr",
   "efu_1yr_scr", "efu_1yr_readmit", "efu_1yrlt_scr",
-  "icu_los", "days_to_discharge"
+  "icu_los", "days_to_discharge",
+  # --- added for the 2026-12-06 request ---
+  "MELD3_dif_ontreatment", "discont_meld_3"
 )
 
 t4_categorical <- c(
-  "baseline_scr_new_2_cat", "sex_male", "rrt_any",
+  "scr_terli_day0_cat", "baseline_scr_new_2_cat", "sex_male", "rrt_any",
   "efu_lt", "efu_slkt", "efu_kal", "efu_ltrrt",
   "efu_readmit", "efu_readmit_cirrhosiscomp", "efu_readmitaki",
   "efu_90_rrt", "efu_90lt_rrt", "efu_180_rrt", "efu_180lt_rrt",
@@ -429,7 +445,9 @@ t4_categorical <- c(
   "discont_reason_terli", "any_ae",
   "terli_ae_abdpain", "terli_ae_nausea", "terli_ae_diarrhea",
   "terli_ae_volover", "terli_ae_brady", "terli_7", "terli_8",
-  "terli_ae_respfail", "noso_infection"
+  "terli_ae_respfail", "noso_infection",
+  # --- added for the 2026-12-06 request ---
+  "rrt_prelt", "rrt_postlt", "lt_90", "lt_1yr"
 )
 
 t4_vars <- c(t4_numeric, t4_categorical)
@@ -475,6 +493,120 @@ create_table_one(
 
 [📥 Download CSV — Table 4b](tables/table4b_response_transplanted.csv)
 
+# Table 5 — Severity and Respiratory Failure
+
+Cohort: patients with any recorded adverse event (`any_ae == 1`), stratified
+by `terli_ae_respfail` (terlipressin-attributed respiratory failure).
+
+```{r table5}
+#| code-summary: "Show Table 5 code"
+t5_numeric <- c(
+  "admit_meld_3", "admit_meld_3_raw", "aclf_grade",
+  "clif_c_score", "clif_c_score_new",
+  "totalalbumin_before_terli", "albvolume_before_terli", "total_albumin"
+)
+t5_categorical <- c("albumin_before_terli", "icu_admit",
+                    "criteria_1", "criteria_2", "criteria_3", "criteria_4")
+t5_vars <- c(t5_numeric, t5_categorical)
+
+t5_data <- efu_cohort %>%
+  filter(!is.na(any_ae), any_ae == 1) %>%
+  mutate(across(all_of(t5_numeric), as.numeric))
+
+create_table_one(
+  all_vars = t5_vars,
+  cat_vars = t5_categorical,
+  data     = t5_data,
+  strata   = "terli_ae_respfail",
+  output   = "tables/table5_ae_respfail.csv",
+  caption  = "Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes)"
+)
+```
+
+[📥 Download CSV — Table 5](tables/table5_ae_respfail.csv)
+
+# Table 6 — Characteristics of OPTN / UNOS Regions
+
+Rows are OPTN regions. **No significance tests** — continuous variables are
+median [IQR] and binary variables n (%), as requested (study team,
+2026-12-01). Region 6, 8 and 11 have no patients in this registry.
+
+## Table 6a — All EFU patients
+
+```{r table6a}
+#| code-summary: "Show Table 6a code"
+med_iqr <- function(x) {
+  x <- as.numeric(x); x <- x[!is.na(x)]
+  if (length(x) == 0) return("-")
+  q <- quantile(x, c(0.25, 0.5, 0.75))
+  sprintf("%.0f [%.0f, %.0f]", q[2], q[1], q[3])
+}
+n_pct <- function(x) {
+  x <- as.numeric(x)
+  sprintf("%d (%.1f)", sum(x == 1, na.rm = TRUE),
+          100 * sum(x == 1, na.rm = TRUE) / sum(!is.na(x)))
+}
+
+t6a <- efu_cohort %>%
+  group_by(UNOS) %>%
+  summarise(
+    `Patients (n)`             = n(),
+    `MELD3_dif_ontreatment`    = med_iqr(MELD3_dif_ontreatment),
+    `day0_meld_3`              = med_iqr(day0_meld_3),
+    `discont_meld_3`           = med_iqr(discont_meld_3),
+    `Listed (efu_listingstatus = 1)`  = n_pct(efu_listingstatus),
+    `Transplanted (efu_lt = 1)`       = n_pct(efu_lt),
+    .groups = "drop"
+  ) %>%
+  mutate(`OPTN region` = as.character(UNOS), .before = 1) %>%
+  select(-UNOS)
+
+t6a <- bind_rows(
+  t6a,
+  efu_cohort %>% summarise(
+    `OPTN region`              = "All",
+    `Patients (n)`             = n(),
+    `MELD3_dif_ontreatment`    = med_iqr(MELD3_dif_ontreatment),
+    `day0_meld_3`              = med_iqr(day0_meld_3),
+    `discont_meld_3`           = med_iqr(discont_meld_3),
+    `Listed (efu_listingstatus = 1)`  = n_pct(efu_listingstatus),
+    `Transplanted (efu_lt = 1)`       = n_pct(efu_lt)
+  )
+)
+
+write.csv(t6a, "tables/table6a_unos_regions.csv", row.names = FALSE)
+knitr::kable(t6a, caption = "Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests.")
+```
+
+[📥 Download CSV — Table 6a](tables/table6a_unos_regions.csv)
+
+## Table 6b — Days to transplant, transplanted cohort
+
+```{r table6b}
+#| code-summary: "Show Table 6b code"
+t6b <- efu_cohort %>%
+  filter(!is.na(efu_lt), efu_lt == 1) %>%
+  group_by(UNOS) %>%
+  summarise(`Transplanted (n)` = n(),
+            `efu_dayslt (days from admission)` = med_iqr(efu_dayslt),
+            .groups = "drop") %>%
+  mutate(`OPTN region` = as.character(UNOS), .before = 1) %>%
+  select(-UNOS)
+
+t6b <- bind_rows(
+  t6b,
+  efu_cohort %>% filter(!is.na(efu_lt), efu_lt == 1) %>%
+    summarise(`OPTN region` = "All",
+              `Transplanted (n)` = n(),
+              `efu_dayslt (days from admission)` = med_iqr(efu_dayslt))
+)
+
+write.csv(t6b, "tables/table6b_unos_dayslt.csv", row.names = FALSE)
+knitr::kable(t6b, caption = "Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests.")
+```
+
+[📥 Download CSV — Table 6b](tables/table6b_unos_dayslt.csv)
+
 # Supplementary Table S1 — EFU Summary by `listed_transplant`
 
 Superseded by Table 2, which uses `efu_listingstatus` instead. Kept because it
@@ -494,6 +626,280 @@ create_table_one(
 ```
 
 [📥 Download CSV — Supplementary Table S1](tables/tableS1_efu_listed_transplant.csv)
+
+# Additional Analyses — Time to Event
+
+All four analyses compare **overall response** (`hrs_responders_cat_2`:
+complete + partial) with **no response**, adjusted for age and MELD 3.0, using
+Fine–Gray subdistribution hazard models (`tidycmprsk::crr`). An sHR below 1
+means responders reach the event more slowly.
+
+::: {.callout-note}
+## Time scale and event construction
+
+The EFU files carry day counts from **index admission**; every clock below is
+shifted to **terlipressin initiation (day 0)** so it matches the registry's
+`time_to_*` variables, and floored at 0. One patient was already on RRT 64
+days before terlipressin and enters as an event at time 0.
+
+On the death / transplant axis the first event wins, with a transplant taken
+first on an exact tie. For the RRT axis death is the competing event —
+a transplant does not preclude later RRT, so it is not treated as competing
+there.
+
+The **90-day** model uses the registry's own competing-risk variables
+(`time_to_death_90days_cmp` / `..._status_90days_cmp`) so it is comparable
+with the other HARMONY papers. The **1-year** model has to be built from the
+EFU records, which are the only 1-year source. The two sources disagree for 15
+patients at 90 days — see *Data QC*.
+
+`day0_meld_3` is missing for 57 patients, so each adjusted model is also
+reported with the complete `admit_meld_3` (the request allows this
+duplicate).
+:::
+
+```{r analysis-setup}
+#| code-summary: "Show analysis setup"
+library(tidycmprsk)
+library(ggsurvfit)
+
+# Shape a cohort for tidycmprsk: status must be a factor whose first level is
+# censoring, second the event of interest, third the competing event.
+prep_cmprsk <- function(data, time, status) {
+  data %>%
+    transmute(
+      time   = as.numeric(.data[[time]]),
+      status = factor(as.numeric(.data[[status]]), levels = c(0, 1, 2),
+                      labels = c("censor", "event", "competing")),
+      response = factor(as.numeric(hrs_responders_cat_2), levels = c(0, 1),
+                        labels = c("no response", "overall response")),
+      age          = as.numeric(age),
+      day0_meld_3  = as.numeric(day0_meld_3),
+      admit_meld_3 = as.numeric(admit_meld_3)
+    ) %>%
+    filter(!is.na(time), !is.na(status), !is.na(response))
+}
+
+# One tidy row per model, so every analysis prints the same way.
+fit_crr <- function(data, meld, label) {
+  f <- as.formula(paste("Surv(time, status) ~ response + age +", meld))
+  m <- crr(f, data = data)
+  tidy(m, exponentiate = TRUE, conf.int = TRUE) %>%
+    transmute(
+      Model = label,
+      Term  = recode(term,
+                     "responseoverall response" = "Overall response (vs none)",
+                     "age" = "Age (per year)",
+                     "day0_meld_3"  = "MELD 3.0, day 0 (per point)",
+                     "admit_meld_3" = "MELD 3.0, admission (per point)"),
+      sHR = sprintf("%.2f", estimate),
+      `95% CI` = sprintf("%.2f - %.2f", conf.low, conf.high),
+      `p` = if_else(p.value < 0.001, "<0.001", sprintf("%.3f", p.value)),
+      n = m$cmprsk$n
+    )
+}
+
+listed_cohort <- efu_cohort %>% filter(!is.na(efu_listingstatus), efu_listingstatus == 1)
+```
+
+## 1. Cumulative incidence of RRT — waitlisted cohort
+
+Cohort: patients listed for transplant at any point (`efu_listingstatus == 1`).
+Event = RRT at any time, competing event = death, horizon 1 year.
+
+```{r analysis1}
+#| code-summary: "Show RRT cumulative incidence code"
+a1 <- prep_cmprsk(listed_cohort, "ana_time_rrt_1yr", "ana_status_rrt_1yr")
+ci1 <- cuminc(Surv(time, status) ~ response, data = a1)
+
+tidy(ci1, times = c(30, 90, 180, 365)) %>%
+  filter(outcome == "event") %>%
+  transmute(
+    Group = strata,
+    Day = time,
+    `Cumulative incidence of RRT` = sprintf("%.1f%% (%.1f-%.1f)",
+      100 * estimate, 100 * conf.low, 100 * conf.high),
+    `At risk` = n.risk
+  ) %>%
+  knitr::kable(caption = "Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event")
+```
+
+```{r analysis1-test}
+#| code-summary: "Show the log-rank-type test"
+glance(ci1) %>%
+  transmute(`Failure type` = "RRT",
+            Statistic = sprintf("%.2f", statistic_1),
+            df = df_1,
+            `p (Gray's test)` = if_else(p.value_1 < 0.001, "<0.001",
+                                        sprintf("%.3f", p.value_1))) %>%
+  knitr::kable(caption = "Gray's test, overall response vs no response")
+```
+
+```{r analysis1-plot}
+#| code-summary: "Show the cumulative-incidence plot"
+#| fig-width: 7
+#| fig-height: 4.5
+ci1 %>%
+  ggcuminc(outcome = "event") +
+  add_confidence_interval() +
+  add_risktable() +
+  scale_x_continuous("Days from terlipressin initiation",
+                     breaks = seq(0, 365, 90), limits = c(0, 365)) +
+  scale_y_continuous("Cumulative incidence of RRT", labels = scales::percent) +
+  labs(title = "RRT in the waitlisted cohort (death as competing event)") +
+  theme_minimal()
+```
+
+## 2. Time to liver transplantation — death as competing event
+
+Cohort: the waitlisted cohort — only listed patients are candidates for
+transplant. The full EFU cohort is reported underneath as a sensitivity
+analysis.
+
+```{r analysis2}
+#| code-summary: "Show time-to-LT model code"
+a2_listed <- prep_cmprsk(listed_cohort, "ana_time_lt_1yr", "ana_status_lt_1yr")
+a2_all    <- prep_cmprsk(efu_cohort,    "ana_time_lt_1yr", "ana_status_lt_1yr")
+
+bind_rows(
+  fit_crr(a2_listed, "day0_meld_3",  "Waitlisted, day-0 MELD 3.0"),
+  fit_crr(a2_listed, "admit_meld_3", "Waitlisted, admission MELD 3.0"),
+  fit_crr(a2_all,    "day0_meld_3",  "All EFU patients, day-0 MELD 3.0"),
+  fit_crr(a2_all,    "admit_meld_3", "All EFU patients, admission MELD 3.0")
+) %>%
+  knitr::kable(caption = "Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event")
+```
+
+## 3. 90-day mortality — liver transplant as competing event
+
+Cohort: all EFU patients. Event = death, competing event = liver transplant,
+using the registry's 90-day competing-risk variables.
+
+```{r analysis3}
+#| code-summary: "Show 90-day model code"
+a3 <- prep_cmprsk(efu_cohort, "time_to_death_90days_cmp",
+                  "time_to_death_status_90days_cmp")
+
+bind_rows(
+  fit_crr(a3, "day0_meld_3",  "90-day death, day-0 MELD 3.0"),
+  fit_crr(a3, "admit_meld_3", "90-day death, admission MELD 3.0")
+) %>%
+  knitr::kable(caption = "Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event")
+```
+
+## 4. One-year mortality — liver transplant as competing event
+
+Cohort: all EFU patients. Event = death, competing event = liver transplant,
+built from the EFU records and administratively censored at 365 days.
+
+```{r analysis4}
+#| code-summary: "Show 1-year model code"
+a4 <- prep_cmprsk(efu_cohort, "ana_time_death_1yr", "ana_status_death_1yr")
+
+bind_rows(
+  fit_crr(a4, "day0_meld_3",  "1-year death, day-0 MELD 3.0"),
+  fit_crr(a4, "admit_meld_3", "1-year death, admission MELD 3.0")
+) %>%
+  knitr::kable(caption = "Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event")
+```
+
+```{r analysis4-cuminc}
+#| code-summary: "Show the 1-year cumulative-incidence plot"
+#| fig-width: 7
+#| fig-height: 4.5
+cuminc(Surv(time, status) ~ response, data = a4) %>%
+  ggcuminc(outcome = "event") +
+  add_confidence_interval() +
+  add_risktable() +
+  scale_x_continuous("Days from terlipressin initiation",
+                     breaks = seq(0, 365, 90), limits = c(0, 365)) +
+  scale_y_continuous("Cumulative incidence of death", labels = scales::percent) +
+  labs(title = "One-year mortality (liver transplant as competing event)") +
+  theme_minimal()
+```
+
+```{r analysis-event-counts}
+#| code-summary: "Show event counts behind each analysis"
+ev <- function(a, label) {
+  tab <- table(a$response, a$status)
+  tibble(Analysis = label,
+         Group = rownames(tab),
+         Censored = tab[, "censor"],
+         `Event of interest` = tab[, "event"],
+         `Competing event` = tab[, "competing"])
+}
+bind_rows(
+  ev(a1, "1. RRT (waitlisted)"),
+  ev(a2_listed, "2. Liver transplant (waitlisted)"),
+  ev(a3, "3. 90-day death"),
+  ev(a4, "4. 1-year death")
+) %>%
+  knitr::kable(caption = "Event counts entering each analysis")
+```
+
+# Data QC
+
+Findings that affect the numbers above and are worth a look by the study team.
+Study IDs are written to `data/` (gitignored), never to this page.
+
+```{r qc-meld-screen}
+#| code-summary: "Show the discontinuation-lab screen"
+tibble(
+  Check = c("Patients with >= 1 impossible lab value at Discont_Day",
+            "  values screened to NA in total",
+            "Patients with >= 1 missing MELD 3.0 component (after screening)",
+            "  median-imputed values in total",
+            "discont_meld_3_raw computable without any imputation"),
+  n = c(sum(efu_cohort$discont_meld_3_n_screened > 0),
+        sum(efu_cohort$discont_meld_3_n_screened),
+        sum(efu_cohort$discont_meld_3_n_imputed > 0),
+        sum(efu_cohort$discont_meld_3_n_imputed),
+        sum(!is.na(efu_cohort$discont_meld_3_raw)))
+) %>%
+  knitr::kable(caption = "MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632.")
+```
+
+```{r qc-90day-sources}
+#| code-summary: "Show the registry-vs-EFU 90-day comparison"
+qc90 <- efu_cohort %>%
+  transmute(
+    id_key,
+    registry = as.numeric(time_to_death_status_90days_cmp),
+    efu      = as.numeric(ana_status_death_90)
+  ) %>%
+  filter(!is.na(registry), !is.na(efu))
+
+lab <- c("0" = "censored", "1" = "death", "2" = "transplant")
+with(qc90, table(`registry 90-day` = lab[as.character(registry)],
+                 `EFU-derived`     = lab[as.character(efu)])) %>%
+  knitr::kable(caption = "90-day outcome: the registry's own competing-risk variable vs the same quantity rebuilt from the EFU records")
+
+qc90 %>% filter(registry != efu) %>%
+  write.csv("../data/QC_90day_source_disagreement.csv", row.names = FALSE)
+
+tibble(Check = "Patients where the two 90-day sources disagree",
+       n = sum(qc90$registry != qc90$efu)) %>%
+  knitr::kable(caption = "Study IDs written to data/QC_90day_source_disagreement.csv (gitignored)")
+```
+
+```{r qc-lt-no-listing}
+#| code-summary: "Show transplanted-without-listing check"
+qc_lt <- efu_cohort %>%
+  filter(!is.na(efu_lt), efu_lt == 1,
+         !is.na(efu_listingstatus), efu_listingstatus == 0)
+
+qc_lt %>% select(id_key, efu_center) %>%
+  write.csv("../data/QC_lt_without_listing.csv", row.names = FALSE)
+
+tibble(Check = c("Transplanted (efu_lt = 1) but never listed (efu_listingstatus = 0)",
+                 "RRT_timepoint computable (both EFU day counts present)",
+                 "rrt_any = 1 and efu_lt = 1 but RRT_timepoint not computable"),
+       n = c(nrow(qc_lt),
+             sum(!is.na(efu_cohort$RRT_timepoint)),
+             sum(efu_cohort$rrt_any == 1 & efu_cohort$efu_lt == 1 &
+                   is.na(efu_cohort$RRT_timepoint), na.rm = TRUE))) %>%
+  knitr::kable(caption = "Flagged 2026-12-07 / 2026-12-08. Transplant without a listing record is a likely data-entry error (study IDs in data/QC_lt_without_listing.csv, gitignored). The last row is the group the study team flagged as needing a separate coding pass: transplanted during the index hospitalization with in-hospital RRT, so no EFU RRT start date exists.")
+```
 
 # Session Info
 
