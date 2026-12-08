@@ -107,7 +107,7 @@ flowchart TD
 | `Code/project_variables.R` | Every project-derived variable, in one place; sourced by `docs/analysis.qmd` **and** `Code/export_analysis_data.R` |
 | `Code/export_analysis_data.R` | Rebuilds the full patient-level dataset into `data/` (gitignored) |
 | `docs/efu_variables.qmd` | EFU REDCap data dictionary, rendered |
-| `docs/updates.qmd` | Update tracker — data drops, request history, implementation status, open decisions |
+| `docs/updates.qmd` | Update tracker — data drops, request history, implementation status, open decisions. Not published: the *Analysis* page's scope table and captions carry the added / last-updated dates |
 | `docs/tables/` | CSV versions of the tables |
 | `EFU_DataDictionary.csv` | REDCap data dictionary export for the EFU form |
 | `Code/liver request 11122025.Rmd` | Legacy analyst script (Nov 2025; published to [RPubs](https://rpubs.com/Touyang/1367784)) — superseded |

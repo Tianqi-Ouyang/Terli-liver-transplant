@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: _site
+  # updates.qmd is a local tracker only -- not in the navbar and not rendered
+  # into the published site.
+  render:
+    - "*.qmd"
+    - "!updates.qmd"
 
 website:
   title: "Terlipressin — Liver Transplant"
@@ -18,8 +23,6 @@ website:
         text: EFU Variables
       - href: analysis.qmd
         text: Analysis
-      - href: updates.qmd
-        text: Updates
 
 format:
   html:

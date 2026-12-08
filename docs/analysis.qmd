@@ -22,18 +22,21 @@ submission in `data/CSF_11292026.csv`. 243 rows match a master patient (so
 **every** master patient now has EFU data) and 242 of those have a listing
 status (see *Join QC*).
 
-| Table | Cohort | Column (stratifier) | Rows |
-|:--|:--|:--|:--|
-| 1 — Demographics | EFU patients | `efu_listingstatus` | Demographics, comorbidities, prior complications, admission / day-0 labs & scores, treatment, HRS response, RRT |
-| 2 — EFU summary | EFU patients | `efu_listingstatus` | All EFU outcome fields |
-| 3 — HRS reversal | Listed (`efu_listingstatus == 1`) | none (unstratified) | Route, albumin use, HRS response and reversal |
-| 4a — Response factors | Listed (`efu_listingstatus == 1`) | `hrs_responders_cat_2` | Baseline / day-0 severity, RRT, EFU outcomes, ICU & discharge, adverse events |
-| 4b — Response factors | Transplanted (`efu_lt == 1`) | `hrs_responders_cat_2` | Same rows, minus the constant `efu_lt` |
-| 5 — Severity and respiratory failure | Patients with an adverse event (`any_ae == 1`) | `terli_ae_respfail` | Admission severity, albumin, ICU, HRS criteria |
-| 6 — OPTN / UNOS regions | 6a EFU patients, 6b transplanted (`efu_lt == 1`) | rows are regions | MELD 3.0 on treatment, listing and transplant rates; days to transplant |
-| S1 — EFU summary | EFU patients | `listed_transplant` | Superseded by Table 2; kept from the earlier request |
+| Table | Cohort | Column (stratifier) | Rows | Added | Last updated |
+|:--|:--|:--|:--|:--|:--|
+| 1 — Demographics | EFU patients | `efu_listingstatus` | Demographics, comorbidities, prior complications, admission / day-0 labs & scores, treatment, HRS response, RRT | 2026-09-14 | 2026-12-08 |
+| 2 — EFU summary | EFU patients | `efu_listingstatus` | All EFU outcome fields | 2026-11-16 | 2026-12-08 |
+| 3 — HRS reversal | Listed (`efu_listingstatus == 1`) | none (unstratified) | Route, albumin use, HRS response and reversal | 2026-11-16 | 2026-12-08 |
+| 4a — Response factors | Listed (`efu_listingstatus == 1`) | `hrs_responders_cat_2` | Baseline / day-0 severity, RRT, EFU outcomes, ICU & discharge, adverse events | 2026-11-14 | 2026-12-08 |
+| 4b — Response factors | Transplanted (`efu_lt == 1`) | `hrs_responders_cat_2` | Same rows, minus the constant `efu_lt` | 2026-11-14 | 2026-12-08 |
+| 5 — Severity and respiratory failure | Patients with an adverse event (`any_ae == 1`) | `terli_ae_respfail` | Admission severity, albumin, ICU, HRS criteria | 2026-12-08 | 2026-12-08 |
+| 6 — OPTN / UNOS regions | 6a EFU patients, 6b transplanted (`efu_lt == 1`) | rows are regions | MELD 3.0 on treatment, listing and transplant rates; days to transplant | 2026-12-08 | 2026-12-08 |
+| S1 — EFU summary | EFU patients | `listed_transplant` | Superseded by Table 2; kept from the earlier request | 2026-09-14 | 2026-11-16 |
 
-Four time-to-event analyses follow the tables — see *Additional Analyses*.
+Four time-to-event analyses follow the tables (all added 2026-12-08) — see
+*Additional Analyses*. Every table and model caption below carries the date it
+was added and the date it last changed; the EFU data behind them is the
+09SEP2026 drop plus the CSF file submitted 2026-11-29.
 
 # Data Handling Notes
 
@@ -166,7 +169,7 @@ qc <- tibble(
     nrow(efu_cohort)
   )
 )
-knitr::kable(qc, caption = "EFU vs master join")
+knitr::kable(qc, caption = "EFU vs master join. EFU data: 09SEP2026 drop plus CSF 2026-11-29")
 ```
 
 ```{r efu-qc-sites}
@@ -181,7 +184,7 @@ bind_rows(
     count(site_file, status)
 ) %>%
   pivot_wider(names_from = status, values_from = n, values_fill = 0) %>%
-  knitr::kable(caption = "Rows per site file by join status (MCX = Mayo + MCM)")
+  knitr::kable(caption = "Rows per site file by join status, EFU data as of 2026-11-29 (MCX = Mayo + MCM)")
 ```
 
 # Derived Variables
@@ -247,7 +250,7 @@ tibble(
         sum(!is.na(efu_cohort$discont_meld_3_raw)),
         sum(!is.na(efu_cohort$MELD3_dif_ontreatment)),
         sum(!is.na(efu_cohort$UNOS)))
-) %>% knitr::kable(caption = "Derived-variable counts (EFU cohort)")
+) %>% knitr::kable(caption = "Derived-variable counts, EFU cohort. Last updated 2026-12-08")
 ```
 
 ## Listing status: index hospitalization vs EFU
@@ -261,7 +264,7 @@ captures listing at any point through 1 year.
 with(efu_cohort,
      table(listed_transplant = listed_transplant,
            efu_listingstatus = efu_listingstatus, useNA = "ifany")) %>%
-  knitr::kable(caption = "Rows: listed_transplant; columns: efu_listingstatus (NA = missing)")
+  knitr::kable(caption = "Rows: listed_transplant; columns: efu_listingstatus (NA = missing). Added 2026-11-16")
 ```
 
 # Table 1 — Demographics by `efu_listingstatus`
@@ -304,7 +307,7 @@ create_table_one(
   data     = t1_data,
   strata   = "efu_listingstatus",
   output   = "tables/table1_demographics_efu_listingstatus.csv",
-  caption  = "Table 1 - Demographics by efu_listingstatus (0 = never listed, 1 = listed at any point)"
+  caption  = "Table 1 - Demographics by efu_listingstatus (0 = never listed, 1 = listed at any point). Added 2026-09-14, last updated 2026-12-08"
 )
 ```
 
@@ -342,7 +345,7 @@ create_table_one(
   data     = t1_data,
   strata   = "efu_listingstatus",
   output   = "tables/table2_efu_efu_listingstatus.csv",
-  caption  = "Table 2 - EFU outcomes by efu_listingstatus (0 = never listed, 1 = listed at any point)"
+  caption  = "Table 2 - EFU outcomes by efu_listingstatus (0 = never listed, 1 = listed at any point). Added 2026-11-16, last updated 2026-12-08"
 )
 ```
 
@@ -382,7 +385,7 @@ create_table_one_overall(
   cat_vars = t3_cat,
   data     = t1_data %>% filter(efu_listingstatus == 1),
   output   = "tables/table3_hrs_reversal_listed.csv",
-  caption  = "Table 3 - HRS reversal and treatment characteristics, patients listed for transplant (unstratified)"
+  caption  = "Table 3 - HRS reversal and treatment characteristics, patients listed for transplant (unstratified). Added 2026-11-16, last updated 2026-12-08"
 )
 ```
 
@@ -467,7 +470,7 @@ create_table_one(
   data     = t4a_data,
   strata   = "hrs_responders_cat_2",
   output   = "tables/table4a_response_listed.csv",
-  caption  = "Table 4a - Factors associated with overall response, patients listed for transplant (0 = no response, 1 = overall response)"
+  caption  = "Table 4a - Factors associated with overall response, patients listed for transplant (0 = no response, 1 = overall response). Added 2026-11-14, last updated 2026-12-08"
 )
 ```
 
@@ -487,7 +490,7 @@ create_table_one(
   data     = t4b_data,
   strata   = "hrs_responders_cat_2",
   output   = "tables/table4b_response_transplanted.csv",
-  caption  = "Table 4b - Factors associated with overall response, patients who received a liver transplant (0 = no response, 1 = overall response)"
+  caption  = "Table 4b - Factors associated with overall response, patients who received a liver transplant (0 = no response, 1 = overall response). Added 2026-11-14, last updated 2026-12-08"
 )
 ```
 
@@ -519,7 +522,7 @@ create_table_one(
   data     = t5_data,
   strata   = "terli_ae_respfail",
   output   = "tables/table5_ae_respfail.csv",
-  caption  = "Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes)"
+  caption  = "Table 5 - Severity, albumin and HRS criteria among patients with an adverse event, by terlipressin-attributed respiratory failure (0 = no, 1 = yes). Added 2026-12-08"
 )
 ```
 
@@ -575,7 +578,7 @@ t6a <- bind_rows(
 )
 
 write.csv(t6a, "tables/table6a_unos_regions.csv", row.names = FALSE)
-knitr::kable(t6a, caption = "Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests.")
+knitr::kable(t6a, caption = "Table 6a - MELD 3.0 on treatment, listing and transplantation by OPTN region. Continuous: median [IQR]; binary: n (%). Percentages are of patients with a recorded value, so the listing column is out of 242 (one patient has no efu_listingstatus) while Patients (n) is 243. No tests. Added 2026-12-08.")
 ```
 
 [📥 Download CSV — Table 6a](tables/table6a_unos_regions.csv)
@@ -602,7 +605,7 @@ t6b <- bind_rows(
 )
 
 write.csv(t6b, "tables/table6b_unos_dayslt.csv", row.names = FALSE)
-knitr::kable(t6b, caption = "Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests.")
+knitr::kable(t6b, caption = "Table 6b - Days from index admission to transplant by OPTN region, transplanted cohort. Median [IQR]. No tests. Added 2026-12-08.")
 ```
 
 [📥 Download CSV — Table 6b](tables/table6b_unos_dayslt.csv)
@@ -621,7 +624,7 @@ create_table_one(
   data     = efu_cohort,
   strata   = "listed_transplant",
   output   = "tables/tableS1_efu_listed_transplant.csv",
-  caption  = "Supplementary Table S1 - EFU outcomes by listed_transplant (0 = not listed during index hospitalization, 1 = listed)"
+  caption  = "Supplementary Table S1 - EFU outcomes by listed_transplant (0 = not listed during index hospitalization, 1 = listed). Added 2026-09-14 as Table 2, kept as S1 on 2026-11-16"
 )
 ```
 
@@ -721,7 +724,7 @@ tidy(ci1, times = c(30, 90, 180, 365)) %>%
       100 * estimate, 100 * conf.low, 100 * conf.high),
     `At risk` = n.risk
   ) %>%
-  knitr::kable(caption = "Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event")
+  knitr::kable(caption = "Analysis 1 - Cumulative incidence of RRT in the waitlisted cohort, death as competing event. Added 2026-12-08")
 ```
 
 ```{r analysis1-test}
@@ -732,7 +735,7 @@ glance(ci1) %>%
             df = df_1,
             `p (Gray's test)` = if_else(p.value_1 < 0.001, "<0.001",
                                         sprintf("%.3f", p.value_1))) %>%
-  knitr::kable(caption = "Gray's test, overall response vs no response")
+  knitr::kable(caption = "Gray's test, overall response vs no response. Added 2026-12-08")
 ```
 
 ```{r analysis1-plot}
@@ -767,7 +770,7 @@ bind_rows(
   fit_crr(a2_all,    "day0_meld_3",  "All EFU patients, day-0 MELD 3.0"),
   fit_crr(a2_all,    "admit_meld_3", "All EFU patients, admission MELD 3.0")
 ) %>%
-  knitr::kable(caption = "Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event")
+  knitr::kable(caption = "Analysis 2 - Fine-Gray model for time to liver transplantation, death as competing event. Added 2026-12-08")
 ```
 
 ## 3. 90-day mortality — liver transplant as competing event
@@ -784,7 +787,7 @@ bind_rows(
   fit_crr(a3, "day0_meld_3",  "90-day death, day-0 MELD 3.0"),
   fit_crr(a3, "admit_meld_3", "90-day death, admission MELD 3.0")
 ) %>%
-  knitr::kable(caption = "Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event")
+  knitr::kable(caption = "Analysis 3 - Fine-Gray model for 90-day mortality, liver transplant as competing event. Added 2026-12-08")
 ```
 
 ## 4. One-year mortality — liver transplant as competing event
@@ -800,7 +803,7 @@ bind_rows(
   fit_crr(a4, "day0_meld_3",  "1-year death, day-0 MELD 3.0"),
   fit_crr(a4, "admit_meld_3", "1-year death, admission MELD 3.0")
 ) %>%
-  knitr::kable(caption = "Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event")
+  knitr::kable(caption = "Analysis 4 - Fine-Gray model for 1-year mortality, liver transplant as competing event. Added 2026-12-08")
 ```
 
 ```{r analysis4-cuminc}
@@ -834,7 +837,7 @@ bind_rows(
   ev(a3, "3. 90-day death"),
   ev(a4, "4. 1-year death")
 ) %>%
-  knitr::kable(caption = "Event counts entering each analysis")
+  knitr::kable(caption = "Event counts entering each analysis. Added 2026-12-08")
 ```
 
 # Data QC
@@ -856,7 +859,7 @@ tibble(
         sum(efu_cohort$discont_meld_3_n_imputed),
         sum(!is.na(efu_cohort$discont_meld_3_raw)))
 ) %>%
-  knitr::kable(caption = "MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632.")
+  knitr::kable(caption = "MELD 3.0 at discontinuation: impossible values and imputation. The daily lab fields hold entry errors the day-0 fields do not (a sodium of 1414 mmol/L, an INR of 30.9); left in place they produced a MELD 3.0 of -632. Added 2026-12-08.")
 ```
 
 ```{r qc-90day-sources}
@@ -872,14 +875,14 @@ qc90 <- efu_cohort %>%
 lab <- c("0" = "censored", "1" = "death", "2" = "transplant")
 with(qc90, table(`registry 90-day` = lab[as.character(registry)],
                  `EFU-derived`     = lab[as.character(efu)])) %>%
-  knitr::kable(caption = "90-day outcome: the registry's own competing-risk variable vs the same quantity rebuilt from the EFU records")
+  knitr::kable(caption = "90-day outcome: the registry's own competing-risk variable vs the same quantity rebuilt from the EFU records. Added 2026-12-08")
 
 qc90 %>% filter(registry != efu) %>%
   write.csv("../data/QC_90day_source_disagreement.csv", row.names = FALSE)
 
 tibble(Check = "Patients where the two 90-day sources disagree",
        n = sum(qc90$registry != qc90$efu)) %>%
-  knitr::kable(caption = "Study IDs written to data/QC_90day_source_disagreement.csv (gitignored)")
+  knitr::kable(caption = "Study IDs written to data/QC_90day_source_disagreement.csv (gitignored). Added 2026-12-08")
 ```
 
 ```{r qc-lt-no-listing}

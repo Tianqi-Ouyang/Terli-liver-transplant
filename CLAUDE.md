@@ -101,7 +101,7 @@ Tables use the shared pipeline's `create_table_one()` — since 2026-09-15 it is
 | `docs/analysis.qmd` | Canonical analysis — sources the shared pipeline |
 | `docs/index.qmd` | Project summary page |
 | `docs/efu_variables.qmd` | EFU data dictionary page |
-| `docs/updates.qmd` | Update tracker — data drops, request-by-request change log, implementation status, open decisions. **Keep current whenever a new request doc arrives or work lands.** |
+| `docs/updates.qmd` | Update tracker — data drops, request-by-request change log, implementation status, open decisions. **Keep current whenever a new request doc arrives or work lands.** Source-only since 2026-12-08: no navbar tab and excluded from the render list in `docs/_quarto.yml`, so it is not published. The dates live on the site in the *Analysis* page's scope table and table captions instead |
 | `notes/BUGS.md` | Bug tracker (S = shared pipeline, L = legacy scripts, D = EFU data) — **local only, gitignored; never add it to the website or the repo** (user preference) |
 | `docs/_quarto.yml` | Site config |
 | `docs/{redcap,derived}_variables.qmd` | Symlinks to the main project's variable dictionaries |
