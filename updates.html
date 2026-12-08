@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Tianqi Ouyang">
-<meta name="dcterms.date" content="2026-12-07">
+<meta name="dcterms.date" content="2026-12-08">
 
 <title>Update Tracker – Terlipressin — Liver Transplant</title>
 <style>
@@ -137,6 +137,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#data-updates" id="toc-data-updates" class="nav-link" data-scroll-target="#data-updates">Data updates</a></li>
   <li><a href="#request-history" id="toc-request-history" class="nav-link" data-scroll-target="#request-history">Request history</a>
   <ul class="collapse">
+  <li><a href="#dec8" id="toc-dec8" class="nav-link" data-scroll-target="#dec8">8 Dec 2026 — definitions confirmed, everything built</a></li>
   <li><a href="#dec6" id="toc-dec6" class="nav-link" data-scroll-target="#dec6">6 Dec 2026 — <code>LT Request 06DEC2026.docx</code></a></li>
   <li><a href="#nov16" id="toc-nov16" class="nav-link" data-scroll-target="#nov16">16 Nov 2026 — <code>LT Request 16NOV2026.docx</code></a></li>
   <li><a href="#nov16b" id="toc-nov16b" class="nav-link" data-scroll-target="#nov16b">16 Nov 2026 — revised table spec (in session)</a></li>
@@ -149,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#count-check-for-rrt_timepoint" id="toc-count-check-for-rrt_timepoint" class="nav-link" data-scroll-target="#count-check-for-rrt_timepoint">Count check for <code>RRT_timepoint</code></a></li>
   </ul></li>
   <li><a href="#data-qc" id="toc-data-qc" class="nav-link" data-scroll-target="#data-qc">Data QC</a></li>
-  <li><a href="#decisions-still-open" id="toc-decisions-still-open" class="nav-link" data-scroll-target="#decisions-still-open">Decisions still open</a></li>
+  <li><a href="#waiting-on-the-study-team" id="toc-waiting-on-the-study-team" class="nav-link" data-scroll-target="#waiting-on-the-study-team">Waiting on the study team</a></li>
   <li><a href="#outstanding-work" id="toc-outstanding-work" class="nav-link" data-scroll-target="#outstanding-work">Outstanding work</a></li>
   </ul>
 </nav>
@@ -176,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 7, 2026</p>
+      <p class="date">December 8, 2026</p>
     </div>
   </div>
   
@@ -192,12 +193,6 @@ ul.task-list li input[type="checkbox"] {
 <section id="current-status-at-a-glance" class="level2">
 <h2 class="anchored" data-anchor-id="current-status-at-a-glance">Current status at a glance</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
@@ -210,30 +205,30 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">Derived variables</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;"><strong>5</strong></td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Tables</td>
 <td style="text-align: right;">6 (+S1)</td>
-<td style="text-align: right;"><strong>5 (+S1)</strong></td>
-<td style="text-align: right;">Table 5, Table 6</td>
+<td style="text-align: right;"><strong>7 (+S1)</strong></td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Table rows</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">Tables 1–4 at the 16 Nov row lists</td>
-<td style="text-align: right;">26 added rows across Tables 1–4</td>
+<td style="text-align: right;"><strong>all</strong> 16 Nov / 6 Dec row lists</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Time-to-event analyses</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">all 4</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;">—</td>
 </tr>
 </tbody>
 </table>
-<p>The site currently reflects the <strong>16 Nov 2026</strong> request plus the 29 Nov CSF data drop. The 6 Dec revisions are <strong>not yet applied</strong>. Three decisions were settled on 7 Dec and three remain open — see below.</p>
+<p><strong>Everything requested is built.</strong> The site reflects the <strong>6 Dec 2026</strong> request, the four definitions the study team confirmed on <strong>8 Dec</strong>, and the 29 Nov CSF data drop. Two items are waiting on the study team rather than on analysis — a chart review of 2 patients and a second coding pass on <code>RRT_timepoint</code> — see <em>Waiting on the study team</em>.</p>
 </section>
 <section id="data-updates" class="level2">
 <h2 class="anchored" data-anchor-id="data-updates">Data updates</h2>
@@ -252,11 +247,16 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">2026-12-08</td>
+<td style="text-align: left;">Dataset re-exported as <code>data/LT_EFU_analysis_data_12082026.xlsx</code> / <code>.rds</code> (243 × 1787) with all 10 new variables</td>
+<td style="text-align: left;">46 project-derived columns, up from 10. Every project variable now lives in <code>Code/project_variables.R</code>, sourced by <code>docs/analysis.qmd</code> <strong>and</strong> the export script, so the page and the dataset cannot drift</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">2026-11-29</td>
 <td style="text-align: left;"><strong>CSF site file</strong> (<code>CSF_11292026.csv</code>, 22 rows) added to the EFU import, kept in the project’s <code>data/</code> folder</td>
 <td style="text-align: left;">Analytic cohort <strong>220 → 242</strong>; listed 84 → 95; transplanted 63 → 73. All 22 rows match a master patient and carry a listing status, so <strong>all 243 master patients now have EFU data</strong>. 14 files, 244 rows, 243 matched</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">2026-09-09</td>
 <td style="text-align: left;">Original 13 site EFU files (<code>Finalized Files/09SEP2026/</code>)</td>
 <td style="text-align: left;">222 rows → 221 matched → 220 with a listing status</td>
@@ -267,6 +267,149 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="request-history" class="level2">
 <h2 class="anchored" data-anchor-id="request-history">Request history</h2>
+<section id="dec8" class="level3">
+<h3 class="anchored" data-anchor-id="dec8">8 Dec 2026 — definitions confirmed, everything built</h3>
+<p>The study team settled the four open definitions and the whole outstanding list was implemented in one pass.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Answer</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><code>rrt_any</code> — keep the follow-up flags only, or widen?</td>
+<td style="text-align: left;">Keep as-is <strong>and add</strong> <code>terli_rrtmod_dayN ∈ {1, 2}</code> and <code>rrt = 1</code></td>
+<td style="text-align: left;"><code>rrt_any</code> <strong>21 → 87 / 243</strong>. The three arms contribute 21 / 27 / 75; the result is a strict superset of in-hospital RRT (<code>rrt_2</code>). <code>rrt == 2</code> (“needed RRT but not a candidate”) does not count</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><code>RRT_timepoint</code> scope</td>
+<td style="text-align: left;">Keep the denominator at ~22 for now; the index-hospitalization transplant + in-hospital RRT group needs more coding</td>
+<td style="text-align: left;">Computable for <strong>23</strong> patients (12 RRT before transplant, 11 on/after). 15 patients have <code>rrt_any = 1</code> and <code>efu_lt = 1</code> but no EFU RRT start date — flagged in <em>Data QC</em> for the second pass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Tables 4a / 4b creatinine</td>
+<td style="text-align: left;">Report the <strong>baseline and day 0</strong>, let authors choose</td>
+<td style="text-align: left;">Both <code>baseline_scr_new_2</code> and <code>scr_terli_day0</code> appear banded in 4a and 4b. Day 0 splits 55 / 38 / 2 (4a) and 38 / 33 / 2 (4b); the baseline’s <code>≥5</code> band is <strong>empty</strong> in both, as expected for a pre-admission value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">MMC’s OPTN region</td>
+<td style="text-align: left;"><strong>9</strong></td>
+<td style="text-align: left;">All 243 patients assigned. Regions 1 / 2 / 3 / 4 / 5 / 7 / 9 / 10 = 52 / 13 / 13 / 15 / 44 / 39 / 4 / 63</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Primary outcome for the 90-day and 1-year models</td>
+<td style="text-align: left;"><strong>Death</strong>, with liver transplant as the competing event</td>
+<td style="text-align: left;">Analyses 3 and 4 built as Fine–Gray models for death</td>
+</tr>
+</tbody>
+</table>
+<p>Delivered with it:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Deliverable</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">10 new variables</td>
+<td style="text-align: left;"><code>RRT_timepoint</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>rrt_prelt</code>, <code>rrt_postlt</code>, <code>lt_90</code>, <code>lt_1yr</code>, <code>wl_removal_90</code>, <code>wl_removal_1yr</code>, <code>UNOS</code> — all built</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Table 1</td>
+<td style="text-align: left;">47 → <strong>60 rows</strong> (+<code>HRS_reversal_new</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>any_ae</code>, 8 AE flags, <code>noso_infection</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Table 2</td>
+<td style="text-align: left;">39 → <strong>43 rows</strong> (+<code>MELD3_dif_ontreatment</code>, <code>day0_meld_3</code>, <code>discont_meld_3</code>, <code>any_ae</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Table 3</td>
+<td style="text-align: left;">6 → <strong>7 rows</strong> (+<code>UNOS</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Table 4a / 4b</td>
+<td style="text-align: left;"><strong>65 / 64 rows</strong> (+7 new variables and both banded creatinines)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Table 5</td>
+<td style="text-align: left;">New — <code>any_ae == 1</code> (n = 42, 19 vs 23 by <code>terli_ae_respfail</code>), 14 rows</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Table 6a / 6b</td>
+<td style="text-align: left;">New — OPTN region characteristics, and days to transplant by region. No tests, median [IQR] and n (%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Analyses 1–4</td>
+<td style="text-align: left;">Built; see the headline results below</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Refactor</td>
+<td style="text-align: left;">All project variables moved into <code>Code/project_variables.R</code>, shared by the page and the export script</td>
+</tr>
+</tbody>
+</table>
+<section id="headline-results" class="level4">
+<h4 class="anchored" data-anchor-id="headline-results">Headline results</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Analysis</th>
+<th style="text-align: left;">Result (day-0 MELD 3.0 adjustment)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">RRT cumulative incidence, waitlisted cohort</td>
+<td style="text-align: left;">1-year incidence <strong>66.7 %</strong> (no response) vs <strong>36.5 %</strong> (overall response); Gray’s p <strong>&lt; 0.001</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Time to liver transplant (death competing), waitlisted</td>
+<td style="text-align: left;">sHR <strong>1.16</strong> (0.69–1.95), p = 0.57</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">90-day mortality (transplant competing)</td>
+<td style="text-align: left;">sHR <strong>0.67</strong> (0.43–1.07), p = 0.093; with the complete <code>admit_meld_3</code>, <strong>0.56</strong> (0.38–0.84), p = 0.005</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1-year mortality (transplant competing)</td>
+<td style="text-align: left;">sHR <strong>0.79</strong> (0.52–1.22), p = 0.29; with <code>admit_meld_3</code>, <strong>0.70</strong> (0.48–1.01), p = 0.056</td>
+</tr>
+</tbody>
+</table>
+<p><code>MELD3_dif_ontreatment</code> separates the response groups sharply in both Table 4 cohorts: responders fell 7.5 MELD 3.0 points on treatment, non-responders 0 (4a) or rose 1 (4b), p &lt; 0.001.</p>
+</section>
+</section>
 <section id="dec6" class="level3">
 <h3 class="anchored" data-anchor-id="dec6">6 Dec 2026 — <code>LT Request 06DEC2026.docx</code></h3>
 <p>A light revision of the 16 Nov document. Four line-level changes, two of which resolve questions raised during the 16 Nov build:</p>
@@ -306,7 +449,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Everything else — the 10 new variables, UNOS regions, Tables 5 and 6, and the four time-to-event analyses — is unchanged from 16 Nov and still pending.</p>
+<p>Everything else — the 10 new variables, UNOS regions, Tables 5 and 6, and the four time-to-event analyses — was unchanged from 16 Nov and is now built; see the 8 Dec entry above.</p>
 </section>
 <section id="nov16" class="level3">
 <h3 class="anchored" data-anchor-id="nov16">16 Nov 2026 — <code>LT Request 16NOV2026.docx</code></h3>
@@ -333,42 +476,42 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">Variables</td>
 <td style="text-align: left;"><code>RRT_timepoint</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>rrt_prelt</code>, <code>rrt_postlt</code>, <code>lt_90</code>, <code>lt_1yr</code>, <code>wl_removal_90</code>, <code>wl_removal_1yr</code>, <code>UNOS</code></td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Table 1</td>
-<td style="text-align: left;">+16 rows (<code>HRS_reversal_new</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>any_ae</code>, 9 AE flags, <code>noso_infection</code>)</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;">+13 rows (<code>HRS_reversal_new</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>any_ae</code>, 8 AE flags, <code>noso_infection</code>; <code>day0_meld_3</code> was already a row)</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Table 2</td>
 <td style="text-align: left;">+4 rows (<code>MELD3_dif_ontreatment</code>, <code>day0_meld_3</code>, <code>discont_meld_3</code>, <code>any_ae</code>)</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Table 3</td>
 <td style="text-align: left;">+1 row (<code>UNOS</code>)</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Table 4a / 4b</td>
-<td style="text-align: left;">+7 rows (<code>MELD3_dif_ontreatment</code>, <code>day0_meld_3</code>, <code>discont_meld_3</code>, <code>rrt_prelt</code>, <code>rrt_postlt</code>, <code>lt_90</code>, <code>lt_1yr</code>)</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;">+7 rows and both banded creatinines</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Table 5</td>
 <td style="text-align: left;">New — cohort <code>any_ae == 1</code>, column <code>terli_ae_respfail</code>, 14 rows</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Table 6</td>
-<td style="text-align: left;">New — UNOS region characteristics</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;">New — UNOS region characteristics (6a) and days to transplant by region (6b)</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Analyses</td>
 <td style="text-align: left;">RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), all adjusted for age / MELD 3.0</td>
-<td style="text-align: left;">Pending</td>
+<td style="text-align: left;"><strong>Built</strong> 2026-12-08</td>
 </tr>
 </tbody>
 </table>
@@ -573,8 +716,9 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="decisions-still-open" class="level2">
-<h2 class="anchored" data-anchor-id="decisions-still-open">Decisions still open</h2>
+<section id="waiting-on-the-study-team" class="level2">
+<h2 class="anchored" data-anchor-id="waiting-on-the-study-team">Waiting on the study team</h2>
+<p>Nothing here blocks the analysis — the tables and models are complete. These are decisions or chart reviews only the study team can make.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -584,32 +728,42 @@ ul.task-list li input[type="checkbox"] {
 <thead>
 <tr class="header">
 <th style="text-align: left;">#</th>
-<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Item</th>
 <th style="text-align: left;">Why it matters</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Should <code>rrt_any</code> be widened to “RRT at any time” (e.g.&nbsp;<code>efu_rrt == 1</code> or any <code>efu_daysrrtstart</code>), or stay as the six follow-up flags?</td>
-<td style="text-align: left;">It is a Table 1 and Table 4 row. As built it captures 21 patients; the broader reading captures 42–75. This also decides whether <code>RRT_timepoint</code>’s denominator is 13 or 23</td>
+<td style="text-align: left;">Chart review of the <strong>2 patients transplanted with no listing record</strong> (<code>efu_lt = 1</code>, <code>efu_listingstatus = 0</code>; one CSF, one MGH). Study IDs in <code>data/QC_lt_without_listing.csv</code> (gitignored)</td>
+<td style="text-align: left;">Correcting both to <code>efu_listingstatus = 1</code> grows the listed cohort 95 → 97 and the Table 3 / 4a denominators with it</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Table 4a lists <code>scr_terli_dayN</code> — which day is <strong>N</strong>: <code>Discont_Day</code> (as for <code>discont_meld_3</code>) or day 0 (as Table 4b spells out)?</td>
-<td style="text-align: left;">Changes the banded creatinine row</td>
+<td style="text-align: left;">Second coding pass on <code>RRT_timepoint</code> for the <strong>15 patients</strong> with <code>rrt_any = 1</code> and <code>efu_lt = 1</code> but no EFU RRT start date — transplanted during the index hospitalization with in-hospital RRT</td>
+<td style="text-align: left;">Would raise the computable denominator above 23. Needs a rule for comparing an in-hospital RRT day with an in-hospital transplant day</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Competing-risk models: <code>day0_meld_3</code> only, or duplicates with <code>admit_meld_3</code> / imputed components?</td>
-<td style="text-align: left;"><code>day0_meld_3</code> is missing for 57 patients, shrinking the adjusted models</td>
+<td style="text-align: left;">The <strong>15 patients</strong> whose 90-day outcome differs between the registry’s own variables and the same quantity rebuilt from the EFU records. Study IDs in <code>data/QC_90day_source_disagreement.csv</code> (gitignored)</td>
+<td style="text-align: left;">6 are registry-censored but EFU-dead, 6 the reverse. The 90-day model currently uses the registry variables (comparable with the other HARMONY papers); the 1-year model has only the EFU source</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><strong>65 of 243 patients (27 %)</strong> need at least one median-imputed MELD 3.0 component at <code>Discont_Day</code> (131 values in all); <code>inr_terli_dayN</code> is the weakest field</td>
+<td style="text-align: left;"><code>discont_meld_3_raw</code> (178 complete) is reported alongside, so a sensitivity analysis is available if the imputation is judged too heavy</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Two <strong>impossible values</strong> in the daily labs at <code>Discont_Day</code> — a sodium of 1414 mmol/L and an INR of 30.9 — are screened to <code>NA</code> and imputed</td>
+<td style="text-align: left;">Left in place they produced a MELD 3.0 of −632. Worth correcting at source; the day-0 fields have no such errors</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="outstanding-work" class="level2">
 <h2 class="anchored" data-anchor-id="outstanding-work">Outstanding work</h2>
-<p>Confirmed against the yellow highlighting in <code>LT Request 06DEC2026.docx</code> — the highlighted items match this list exactly:</p>
+<p>None. Every item highlighted in <code>LT Request 06DEC2026.docx</code> is built and on the site:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -618,41 +772,45 @@ ul.task-list li input[type="checkbox"] {
 <thead>
 <tr class="header">
 <th style="text-align: left;">Deliverable</th>
-<th style="text-align: left;">Detail</th>
+<th style="text-align: left;">Where</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">10 variables</td>
-<td style="text-align: left;"><code>RRT_timepoint</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>rrt_prelt</code>, <code>rrt_postlt</code>, <code>lt_90</code>, <code>lt_1yr</code>, <code>wl_removal_90</code>, <code>wl_removal_1yr</code>, <code>UNOS</code></td>
+<td style="text-align: left;"><code>Code/project_variables.R</code>, listed on the <em>Analysis</em> page under <em>Derived Variables</em></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Table 1</td>
-<td style="text-align: left;">+16 rows: <code>HRS_reversal_new</code>, <code>discont_meld_3</code>, <code>MELD3_dif_ontreatment</code>, <code>day0_meld_3</code>, <code>any_ae</code>, 9 AE flags, <code>noso_infection</code></td>
+<td style="text-align: left;">Table 1 (60 rows)</td>
+<td style="text-align: left;"><em>Analysis</em> → Table 1, <code>docs/tables/table1_demographics_efu_listingstatus.csv</code></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Table 2</td>
-<td style="text-align: left;">+4 rows: <code>MELD3_dif_ontreatment</code>, <code>day0_meld_3</code>, <code>discont_meld_3</code>, <code>any_ae</code></td>
+<td style="text-align: left;">Table 2 (43 rows)</td>
+<td style="text-align: left;"><em>Analysis</em> → Table 2</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Table 3</td>
-<td style="text-align: left;">+1 row: <code>UNOS</code></td>
+<td style="text-align: left;">Table 3 (7 rows)</td>
+<td style="text-align: left;"><em>Analysis</em> → Table 3</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Table 4a / 4b</td>
-<td style="text-align: left;">+7 rows and the banded <code>scr_terli_*</code> row</td>
+<td style="text-align: left;">Table 4a / 4b (65 / 64 rows)</td>
+<td style="text-align: left;"><em>Analysis</em> → Table 4</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Table 5</td>
-<td style="text-align: left;">Cohort <code>any_ae == 1</code>, column <code>terli_ae_respfail</code>, 14 rows</td>
+<td style="text-align: left;">Table 5 (14 rows, n = 42)</td>
+<td style="text-align: left;"><em>Analysis</em> → Table 5</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Table 6</td>
-<td style="text-align: left;">UNOS region characteristics</td>
+<td style="text-align: left;">Table 6a / 6b</td>
+<td style="text-align: left;"><em>Analysis</em> → Table 6</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Analyses</td>
-<td style="text-align: left;">RRT cumulative incidence; time-to-LT competing risk (death competing); 90-day and 1-year competing risk (LT competing), adjusted for age / MELD 3.0</td>
+<td style="text-align: left;">Analyses 1–4</td>
+<td style="text-align: left;"><em>Analysis</em> → Additional Analyses</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Data QC</td>
+<td style="text-align: left;"><em>Analysis</em> → Data QC</td>
 </tr>
 </tbody>
 </table>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Tianqi Ouyang">
-<meta name="dcterms.date" content="2026-12-07">
+<meta name="dcterms.date" content="2026-12-08">
 
 <title>Liver Transplant — Project Summary – Terlipressin — Liver Transplant</title>
 <style>
@@ -139,6 +139,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#cohort" id="toc-cohort" class="nav-link" data-scroll-target="#cohort">Cohort</a></li>
   <li><a href="#outputs" id="toc-outputs" class="nav-link" data-scroll-target="#outputs">Outputs</a></li>
+  <li><a href="#time-to-event-analyses" id="toc-time-to-event-analyses" class="nav-link" data-scroll-target="#time-to-event-analyses">Time-to-event analyses</a></li>
   <li><a href="#project-specific-derived-variables" id="toc-project-specific-derived-variables" class="nav-link" data-scroll-target="#project-specific-derived-variables">Project-specific derived variables</a></li>
   <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
   <li><a href="#repository-structure" id="toc-repository-structure" class="nav-link" data-scroll-target="#repository-structure">Repository Structure</a></li>
@@ -167,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 7, 2026</p>
+      <p class="date">December 8, 2026</p>
     </div>
   </div>
   
@@ -220,7 +221,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">EFU patients with <code>efu_listingstatus</code></td>
 <td style="text-align: right;">242</td>
 <td style="text-align: left;"><code>efu_listingstatus</code></td>
-<td style="text-align: right;">47</td>
+<td style="text-align: right;">60</td>
 <td style="text-align: left;"><code>tables/table1_demographics_efu_listingstatus.csv</code></td>
 </tr>
 <tr class="even">
@@ -229,7 +230,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">same</td>
 <td style="text-align: right;">242</td>
 <td style="text-align: left;"><code>efu_listingstatus</code></td>
-<td style="text-align: right;">39</td>
+<td style="text-align: right;">43</td>
 <td style="text-align: left;"><code>tables/table2_efu_efu_listingstatus.csv</code></td>
 </tr>
 <tr class="odd">
@@ -238,7 +239,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">listed (<code>efu_listingstatus == 1</code>)</td>
 <td style="text-align: right;">95</td>
 <td style="text-align: left;">none (unstratified)</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
 <td style="text-align: left;"><code>tables/table3_hrs_reversal_listed.csv</code></td>
 </tr>
 <tr class="even">
@@ -247,7 +248,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">listed (<code>efu_listingstatus == 1</code>)</td>
 <td style="text-align: right;">95</td>
 <td style="text-align: left;"><code>hrs_responders_cat_2</code></td>
-<td style="text-align: right;">58</td>
+<td style="text-align: right;">65</td>
 <td style="text-align: left;"><code>tables/table4a_response_listed.csv</code></td>
 </tr>
 <tr class="odd">
@@ -256,22 +257,103 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">transplanted (<code>efu_lt == 1</code>)</td>
 <td style="text-align: right;">73</td>
 <td style="text-align: left;"><code>hrs_responders_cat_2</code></td>
-<td style="text-align: right;">57</td>
+<td style="text-align: right;">64</td>
 <td style="text-align: left;"><code>tables/table4b_response_transplanted.csv</code></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Severity and respiratory failure</td>
+<td style="text-align: left;">adverse event (<code>any_ae == 1</code>)</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: left;"><code>terli_ae_respfail</code></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;"><code>tables/table5_ae_respfail.csv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6a</td>
+<td style="text-align: left;">OPTN / UNOS region characteristics</td>
+<td style="text-align: left;">all EFU patients</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: left;">rows are regions</td>
+<td style="text-align: right;">8 regions</td>
+<td style="text-align: left;"><code>tables/table6a_unos_regions.csv</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6b</td>
+<td style="text-align: left;">Days to transplant by OPTN region</td>
+<td style="text-align: left;">transplanted (<code>efu_lt == 1</code>)</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: left;">rows are regions</td>
+<td style="text-align: right;">7 regions</td>
+<td style="text-align: left;"><code>tables/table6b_unos_dayslt.csv</code></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">S1</td>
 <td style="text-align: left;">EFU summary (superseded by Table 2)</td>
 <td style="text-align: left;">all EFU patients</td>
 <td style="text-align: right;">243</td>
 <td style="text-align: left;"><code>listed_transplant</code></td>
-<td style="text-align: right;">39</td>
+<td style="text-align: right;">40</td>
 <td style="text-align: left;"><code>tables/tableS1_efu_listed_transplant.csv</code></td>
 </tr>
 </tbody>
 </table>
 <p>All tables are built with <code>tableone::CreateTableOne()</code>; the table shown on the page is the same matrix written to the CSV. Continuous rows are median [IQR] (Kruskal-Wallis / Mann-Whitney); categorical rows are n (%) (chi-squared). Table 3 is unstratified, so it has no p-value column.</p>
-<p>Plus a join-QC table and a cross-tabulation of the two listing definitions.</p>
+<p>Tables 6a and 6b are built directly (no significance tests) because the request asked for descriptive counts only.</p>
+<p>Plus a join-QC table, a cross-tabulation of the two listing definitions, and a <em>Data QC</em> section.</p>
+</section>
+<section id="time-to-event-analyses" class="level2">
+<h2 class="anchored" data-anchor-id="time-to-event-analyses">Time-to-event analyses</h2>
+<p>Fine–Gray subdistribution hazard models (<code>tidycmprsk</code>), <strong>overall response vs no response</strong>, adjusted for age and MELD 3.0. Each is reported twice — with <code>day0_meld_3</code> and, because that is missing for 57 patients, with the complete <code>admit_meld_3</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">Competing event</th>
+<th style="text-align: left;">Cohort</th>
+<th style="text-align: left;">Headline (day-0 MELD)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">RRT at any time (cumulative incidence)</td>
+<td style="text-align: left;">death</td>
+<td style="text-align: left;">waitlisted, n = 95</td>
+<td style="text-align: left;">1-year incidence <strong>66.7 %</strong> (no response) vs <strong>36.5 %</strong> (response), Gray’s p &lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Liver transplantation</td>
+<td style="text-align: left;">death</td>
+<td style="text-align: left;">waitlisted, n = 95</td>
+<td style="text-align: left;">sHR 1.16 (0.69–1.95), p = 0.57</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">90-day mortality</td>
+<td style="text-align: left;">liver transplant</td>
+<td style="text-align: left;">all EFU patients</td>
+<td style="text-align: left;">sHR 0.67 (0.43–1.07), p = 0.093</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1-year mortality</td>
+<td style="text-align: left;">liver transplant</td>
+<td style="text-align: left;">all EFU patients</td>
+<td style="text-align: left;">sHR 0.79 (0.52–1.22), p = 0.29</td>
+</tr>
+</tbody>
+</table>
+<p>The 90-day model uses the registry’s own competing-risk variables so it stays comparable with the other HARMONY papers; the 1-year model is built from the EFU records, the only 1-year source.</p>
 </section>
 <section id="project-specific-derived-variables" class="level2">
 <h2 class="anchored" data-anchor-id="project-specific-derived-variables">Project-specific derived variables</h2>
@@ -301,7 +383,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>rrt_any</code></td>
-<td style="text-align: left;">1 if any of <code>efu_90_rrt</code>, <code>efu_90lt_rrt</code>, <code>efu_180_rrt</code>, <code>efu_180lt_rrt</code>, <code>efu_1yr_rrt</code>, <code>efu_1yrlt_rrt</code> = 1, else 0</td>
+<td style="text-align: left;">RRT at <strong>any</strong> time — 1 if any of the six post-discharge follow-up flags (<code>efu_90_rrt</code>, <code>efu_90lt_rrt</code>, <code>efu_180_rrt</code>, <code>efu_180lt_rrt</code>, <code>efu_1yr_rrt</code>, <code>efu_1yrlt_rrt</code>) = 1, <strong>or</strong> any <code>terli_rrtmod_day1</code>–<code>day13</code> ∈ {1, 2}, <strong>or</strong> <code>rrt == 1</code> (<code>rrt == 2</code>, “needed but not a candidate”, does not count)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>time_to_rrt</code></td>
@@ -316,11 +398,52 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><code>days_to_icu_dc − days_to_icu_admit</code> (one negative value set to <code>NA</code>)</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>RRT_timepoint</code></td>
+<td style="text-align: left;">1 if <code>efu_dayslt &gt; efu_daysrrtstart</code>, 2 if <code>≤</code>; <code>NA</code> when either day count is missing (computable for 23 patients)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>rrt_prelt</code></td>
+<td style="text-align: left;">1 if <code>transplant_lt == 1</code> and (<code>efu_dayslt &gt; days_to_rrt</code> or any <code>terli_rrtmod_dayN</code> ∈ {1, 2})</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rrt_postlt</code></td>
+<td style="text-align: left;">1 if <code>efu_daysrrtstart ≥ efu_dayslt</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>lt_90</code>, <code>lt_1yr</code></td>
+<td style="text-align: left;">1 if transplant within 90 / 365 days of discharge; 0 when it never happened</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>wl_removal_90</code>, <code>wl_removal_1yr</code></td>
+<td style="text-align: left;">1 if waitlist removal within 90 / 365 days of discharge; 0 when it never happened</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>UNOS</code></td>
+<td style="text-align: left;">OPTN region from the site code (MMC = 9; Mayo 1–4 = region 3, Mayo 29–43 = region 5). All 243 assigned</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>discont_meld_3</code></td>
+<td style="text-align: left;">MELD 3.0 from the daily labs at <code>N = Discont_Day</code>, median-imputed components; <code>discont_meld_3_raw</code> keeps the unimputed value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>MELD3_dif_ontreatment</code></td>
+<td style="text-align: left;"><code>day0_meld_3 − discont_meld_3</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>scr_terli_day0_cat</code>, <code>baseline_scr_new_2_cat</code></td>
+<td style="text-align: left;">the requested <code>&lt;3 / ≥3–&lt;5 / ≥5</code> bands</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ana_*</code></td>
+<td style="text-align: left;">competing-risk times and statuses for the time-to-event analyses</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><code>efu_*</code></td>
 <td style="text-align: left;">EFU form fields (see <em>EFU Variables</em>); yes/no as 0/1, labs parsed with <code>parse_number()</code></td>
 </tr>
 </tbody>
 </table>
+<p>Every one of these is defined once, in <a href="https://github.com/Tianqi-Ouyang/Terli-liver-transplant/blob/main/Code/project_variables.R"><code>Code/project_variables.R</code></a>, which both <code>docs/analysis.qmd</code> and <code>Code/export_analysis_data.R</code> source — so the published tables and the exported dataset cannot drift apart.</p>
 </section>
 <section id="pipeline" class="level2">
 <h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
@@ -334,10 +457,11 @@ ul.task-list li input[type="checkbox"] {
     C[14 site EFU CSVs&lt;br/&gt;09SEP2026 + CSF 29NOV2026&lt;br/&gt;244 rows] --&gt; D[Normalize study IDs]
     B --&gt; E[inner_join on id_key&lt;br/&gt;243 matched -&gt; 242 with efu_listingstatus]
     D --&gt; E
-    E --&gt; F[map_day0_avg, numeric coercions]
-    F --&gt; G[Table 1 — demographics&lt;br/&gt;by efu_listingstatus]
-    F --&gt; H[Table 2 — EFU outcomes&lt;br/&gt;by listed_transplant]
-    F --&gt; I[Table 3 — EFU outcomes&lt;br/&gt;by efu_listingstatus]
+    E --&gt; F[add_project_vars&amp;#40;&amp;#41;&lt;br/&gt;Code/project_variables.R]
+    F --&gt; G[Tables 1–5&lt;br/&gt;tableone::CreateTableOne]
+    F --&gt; H[Table 6a / 6b&lt;br/&gt;OPTN regions, no tests]
+    F --&gt; I[Analyses 1–4&lt;br/&gt;Fine–Gray competing risk]
+    F --&gt; J[Code/export_analysis_data.R&lt;br/&gt;data/ — gitignored]
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -357,7 +481,15 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>docs/analysis.qmd</code></td>
-<td style="text-align: left;">Canonical analysis — sources the shared pipeline, imports EFU data, renders Tables 1–3 with <code>tableone::CreateTableOne()</code> (the page shows the same output as the CSVs)</td>
+<td style="text-align: left;">Canonical analysis — sources the shared pipeline, imports EFU data, renders Tables 1–6 with <code>tableone::CreateTableOne()</code> (the page shows the same output as the CSVs) and the four time-to-event analyses</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Code/project_variables.R</code></td>
+<td style="text-align: left;">Every project-derived variable, in one place; sourced by <code>docs/analysis.qmd</code> <strong>and</strong> <code>Code/export_analysis_data.R</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Code/export_analysis_data.R</code></td>
+<td style="text-align: left;">Rebuilds the full patient-level dataset into <code>data/</code> (gitignored)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>docs/efu_variables.qmd</code></td>
